@@ -13,6 +13,13 @@
         "height": 0.625,
         "width": 0.625
       },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
+      },
       "minecraft:physics": {
         "has_collision": false
       },
@@ -31,7 +38,7 @@
             "should_bounce": true
           },
           "mob_effect": {
-            "amplifier": 1,
+            "amplifier": 0,
             "durationhard": 200,
             "effect": "levitation",
             "durationeasy": 200,

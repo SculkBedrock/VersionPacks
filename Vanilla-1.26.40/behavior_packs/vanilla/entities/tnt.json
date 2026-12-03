@@ -13,6 +13,13 @@
         "height": 0.98,
         "width": 0.98
       },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 5,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
+      },
       "minecraft:explode": {
         "causes_fire": false,
         "fuse_lit": true,

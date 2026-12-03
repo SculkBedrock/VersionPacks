@@ -13,6 +13,7 @@
         "height": 1.975,
         "width": 0.5
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:health": {
         "max": 6,
         "value": 6
@@ -30,6 +31,9 @@
             }
           }
         ]
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
       },
       "minecraft:loot": {
         "table": "loot_tables/entities/armor_stand.json"

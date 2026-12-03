@@ -31,7 +31,6 @@
         "attack_interval": {
           "max": 1
         },
-        "set_persistent": true,
         "must_see": true,
         "entity_types": [
           {
@@ -50,6 +49,12 @@
                       "subject": 1,
                       "operator": 0,
                       "value": "squid"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": 1,
+                      "operator": 0,
+                      "value": "axolotl"
                     }
                   ]
                 }
@@ -62,22 +67,23 @@
       "minecraft:behavior.random_look_around": {
         "priority": 9
       },
-      "minecraft:behavior.random_stroll": {
-        "priority": 7,
-        "speed_multiplier": 0.5
+      "minecraft:behavior.random_swim": {
+        "avoid_surface": false,
+        "speed_multiplier": 0.5,
+        "priority": 7
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "breathes_water": true
       },
       "minecraft:collision_box": {
         "height": 1.99,
         "width": 1.99
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:experience_reward": {
         "on_death": {
           "expression": "query.last_hit_by_player ? 10 : 0",
-          "version": 0
+          "version": 12
         }
       },
       "minecraft:follow_range": {
@@ -106,6 +112,7 @@
           }
         ]
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/elder_guardian.json"
@@ -130,6 +137,7 @@
       },
       "minecraft:type_family": {
         "family": [
+          "aquatic",
           "guardian_elder",
           "monster",
           "mob"

@@ -3,7 +3,6 @@
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:phantom",
-      "is_experimental": false,
       "is_summonable": true,
       "is_spawnable": true,
       "spawn_category": "monster"
@@ -18,22 +17,16 @@
         "entity_types": [
           {
             "filters": {
-              "AND": [
+              "any_of": [
                 {
-                  "OR": [
-                    {
-                      "test": "is_family",
-                      "subject": 1,
-                      "operator": 0,
-                      "value": "ocelot"
-                    },
-                    {
-                      "test": "is_family",
-                      "subject": 1,
-                      "operator": 0,
-                      "value": "cat"
-                    }
-                  ]
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "ocelot"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "cat"
                 }
               ]
             }
@@ -41,7 +34,6 @@
         ]
       },
       "minecraft:behavior.circle_around_anchor": {
-        "height_adjustment_chance": 0.0028571428,
         "goal_radius": 1,
         "height_offset_range": {
           "min": -4,
@@ -57,7 +49,6 @@
         "reselect_targets": true,
         "scan_interval": 20,
         "target_search_height": 80,
-        "set_persistent": true,
         "within_radius": 64,
         "must_see_forget_duration": 0.5,
         "entity_types": [
@@ -82,8 +73,7 @@
       },
       "minecraft:breathable": {
         "breathes_air": true,
-        "breathes_lava": false,
-        "breathes_water": false,
+        "breathes_water": true,
         "suffocate_time": 0,
         "total_supply": 15
       },
@@ -92,54 +82,22 @@
         "height": 0.5,
         "width": 0.9
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:despawn": {
-        "filters": [
-          {
-            "all_of": [
-              {
-                "test": "is_persistent",
-                "value": false
-              },
-              {
-                "operator": ">=",
-                "test": "light_level",
-                "value": 8
-              },
-              {
-                "test": "is_daytime",
-                "value": true
-              },
-              {
-                "subject": "self",
-                "test": "inactivity_timer",
-                "value": 600
-              },
-              {
-                "test": "random_chance",
-                "value": 50
-              },
-              {
-                "operator": ">",
-                "test": "distance_to_nearest_player",
-                "value": 54
-              },
-              {
-                "test": "surface_mob",
-                "value": true
-              }
-            ]
-          }
-        ]
+        "despawn_from_distance": {}
       },
       "minecraft:experience_reward": {
         "on_death": {
           "expression": "query.last_hit_by_player ? 5 : 0",
-          "version": 0
+          "version": 13
         }
       },
       "minecraft:follow_range": {
         "max": 64,
         "value": 64
+      },
+      "minecraft:game_event_movement_tracking": {
+        "emit_flap": true
       },
       "minecraft:health": {
         "max": 20,
@@ -159,6 +117,7 @@
           }
         ]
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/phantom.json"
       },

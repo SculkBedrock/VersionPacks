@@ -12,7 +12,47 @@
       }
     },
     "components": {
-      "sc:unbreakable": {}
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [0, 0, 0],
+        "size": [0, 0, 0]
+      },
+      "sc:unbreakable": {},
+      "sc:portal": {
+        "kind": "nether",
+        "destination": {
+          "mode": "dimension_link",
+          "channel": "nether"
+        },
+        "arrival": "link_or_build_portal",
+        "charge_ticks_survival": 80,
+        "charge_ticks_creative": 1,
+        "exit_clearance_ticks": 5,
+        "cooldown_ticks": 10,
+        "priority": 0,
+        "trigger_sound": "portal.trigger",
+        "trigger_sound_interval": 20,
+        "travel_sound": "portal.travel",
+        "link_spec": {
+          "frame_block": "minecraft:obsidian",
+          "compressed_search_radius": 16,
+          "expanded_search_radius": 128,
+          "axis_property": "portal_axis"
+        },
+        "entities": {
+          "players": true,
+          "mobs": true,
+          "inanimate": true,
+          "items": true,
+          "deny_entities": [
+            "minecraft:ender_dragon",
+            "minecraft:wither"
+          ],
+          "non_player_can_create_structure": true,
+          "charge_ticks_non_player": 1,
+          "non_player_cooldown_ticks": 300
+        }
+      }
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

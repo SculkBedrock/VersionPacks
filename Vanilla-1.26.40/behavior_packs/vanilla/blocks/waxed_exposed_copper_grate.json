@@ -83,7 +83,8 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/waxed_exposed_copper_grate.json"
-      }
+      },
+      "sc:can_contain_liquid": true
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

@@ -3,7 +3,6 @@
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:evocation_illager",
-      "is_experimental": false,
       "is_summonable": true,
       "is_spawnable": true,
       "spawn_category": "monster"
@@ -24,14 +23,40 @@
             },
             "max_dist": 8,
             "walk_speed_multiplier": 0.6
+          },
+          {
+            "filters": {
+              "AND": [
+                {
+                  "test": "is_family",
+                  "subject": 1,
+                  "operator": 0,
+                  "value": "creaking"
+                }
+              ]
+            },
+            "max_dist": 8,
+            "sprint_speed_multiplier": 1.2
           }
         ],
         "priority": 5
+      },
+      "minecraft:behavior.equip_item": {
+        "priority": 3
       },
       "minecraft:behavior.float": {
         "priority": 0
       },
       "minecraft:behavior.hurt_by_target": {
+        "entity_types": {
+          "filters": {
+            "operator": "!=",
+            "test": "is_family",
+            "subject": "other",
+            "value": "illager"
+          },
+          "max_dist": 64
+        },
         "priority": 1
       },
       "minecraft:behavior.look_at_entity": {
@@ -51,7 +76,6 @@
         "priority": 9
       },
       "minecraft:behavior.nearest_attackable_target": {
-        "set_persistent": true,
         "must_see": true,
         "entity_types": [
           {
@@ -110,6 +134,12 @@
           }
         ],
         "priority": 2
+      },
+      "minecraft:behavior.pickup_items": {
+        "goal_radius": 2,
+        "priority": 7,
+        "max_dist": 3,
+        "speed_multiplier": 1
       },
       "minecraft:behavior.random_stroll": {
         "priority": 8,
@@ -219,6 +249,7 @@
                 "size": 1,
                 "sound_event": "prepare.summon",
                 "summon_cap": 8,
+                "summon_event": "minecraft:add_damage_timer",
                 "target": "self"
               }
             ],
@@ -227,15 +258,17 @@
         ]
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "suffocate_time": 0,
         "total_supply": 15
       },
       "minecraft:can_climb": {},
+      "minecraft:can_join_raid": {},
       "minecraft:collision_box": {
         "height": 1.9,
         "width": 0.6
       },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:equip_item": {},
       "minecraft:experience_reward": {
         "on_death": 10
       },
@@ -260,6 +293,7 @@
           }
         ]
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/evocation_illager.json"
@@ -281,6 +315,16 @@
       "minecraft:pushable": {
         "is_pushable": true,
         "is_pushable_by_piston": true
+      },
+      "minecraft:shareables": {
+        "items": [
+          {
+            "item": "minecraft:banner:15",
+            "priority": 0,
+            "surplus_amount": 1,
+            "want_amount": 1
+          }
+        ]
       },
       "minecraft:type_family": {
         "family": [
@@ -311,6 +355,11 @@
           }
         }
       },
+      "minecraft:raid_despawn": {
+        "minecraft:despawn": {
+          "despawn_from_distance": {}
+        }
+      },
       "minecraft:raid_configuration": {
         "minecraft:ambient_sound_interval": {
           "event_name": "ambient.in.raid",
@@ -324,19 +373,39 @@
         "minecraft:dweller": {
           "can_find_poi": false,
           "dwelling_type": "village",
-          "can_migrate": false,
+          "can_migrate": true,
           "dweller_role": "hostile",
           "first_founding_reward": 0,
           "update_interval_base": 60,
           "update_interval_variant": 40
         }
+      },
+      "minecraft:raid_persistence": {
+        "minecraft:persistent": {}
       }
     },
     "events": {
+      "minecraft:raid_expired": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "has_nametag",
+              "value": false
+            },
+            "remove": {
+              "component_groups": [
+                "minecraft:raid_persistence"
+              ]
+            }
+          }
+        ]
+      },
       "minecraft:spawn_for_raid": {
         "add": {
           "component_groups": [
-            "minecraft:raid_configuration"
+            "minecraft:raid_configuration",
+            "minecraft:raid_despawn",
+            "minecraft:raid_persistence"
           ]
         }
       },
@@ -348,11 +417,26 @@
         }
       },
       "minecraft:start_celebrating": { // Event must be called exactly this for village to fire it when a raid is lost
-        "add": {
-          "component_groups": [
-            "minecraft:celebrate"
-          ]
-        }
+        "sequence": [
+          {
+            "add": {
+              "component_groups": [
+                "minecraft:celebrate"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_nametag",
+              "value": false
+            },
+            "remove": {
+              "component_groups": [
+                "minecraft:raid_persistence"
+              ]
+            }
+          }
+        ]
       }
     }
   }

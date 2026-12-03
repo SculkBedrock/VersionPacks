@@ -1,7 +1,7 @@
 {
-  "format_version": "1.26.10",
   "tiers": [
     {
+      "total_exp_required": 0,
       "groups": [
         {
           "num_to_select": 1,
@@ -9,289 +9,74 @@
             {
               "wants": [
                 {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 20,
-                        "max": 20
-                      },
-                      "item": "minecraft:wheat",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
+                  "item": "minecraft:wheat",
+                  "quantity": 20,
+                  "price_multiplier": 0.05
                 }
               ],
               "gives": [
                 {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "max_uses": 6
-            },
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 26,
-                        "max": 26
-                      },
-                      "item": "minecraft:potato",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "max_uses": 6
-            },
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 15,
-                        "max": 15
-                      },
-                      "item": "minecraft:beetroot",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "max_uses": 6
-            },
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 22,
-                        "max": 22
-                      },
-                      "item": "minecraft:carrot",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "max_uses": 6
-            }
-          ]
-        },
-        {
-          "num_to_select": 1,
-          "trades": [
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 6,
-                        "max": 6
-                      },
-                      "item": "minecraft:bread",
-                      "functions": []
-                    }
-                  ]
+                  "item": "minecraft:emerald",
+                  "quantity": 1
                 }
               ],
               "trader_exp": 2,
-              "max_uses": 5
-            }
-          ]
-        }
-      ],
-      "total_exp_required": 0
-    },
-    {
-      "groups": [
-        {
-          "num_to_select": 1,
-          "trades": [
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 6,
-                        "max": 6
-                      },
-                      "item": "minecraft:pumpkin",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "trader_exp": 5,
-              "max_uses": 5
-            }
-          ]
-        },
-        {
-          "num_to_select": 1,
-          "trades": [
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:pumpkin_pie",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "trader_exp": 10,
-              "max_uses": 5
+              "max_uses": 16,
+              "reward_exp": true
             },
             {
               "wants": [
                 {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
+                  "item": "minecraft:potato",
+                  "quantity": 26,
+                  "price_multiplier": 0.05
                 }
               ],
               "gives": [
                 {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:apple",
-                      "functions": []
-                    }
-                  ]
+                  "item": "minecraft:emerald",
+                  "quantity": 1
                 }
               ],
-              "trader_exp": 10,
-              "max_uses": 5
-            }
-          ]
-        }
-      ],
-      "total_exp_required": 10
-    },
-    {
-      "groups": [
-        {
-          "num_to_select": 1,
-          "trades": [
+              "trader_exp": 2,
+              "max_uses": 16,
+              "reward_exp": true
+            },
             {
               "wants": [
                 {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:melon",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
+                  "item": "minecraft:beetroot",
+                  "quantity": 15,
+                  "price_multiplier": 0.05
                 }
               ],
               "gives": [
                 {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": []
-                    }
-                  ]
+                  "item": "minecraft:emerald",
+                  "quantity": 1
                 }
               ],
-              "trader_exp": 10,
-              "max_uses": 5
+              "trader_exp": 2,
+              "max_uses": 16,
+              "reward_exp": true
+            },
+            {
+              "wants": [
+                {
+                  "item": "minecraft:carrot",
+                  "quantity": 22,
+                  "price_multiplier": 0.05
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:emerald",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 2,
+              "max_uses": 16,
+              "reward_exp": true
             }
           ]
         },
@@ -301,42 +86,27 @@
             {
               "wants": [
                 {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 3,
-                        "max": 3
-                      },
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
+                  "item": "minecraft:emerald",
+                  "quantity": 1,
+                  "price_multiplier": 0.05
                 }
               ],
               "gives": [
                 {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 18,
-                        "max": 18
-                      },
-                      "item": "minecraft:cookie",
-                      "functions": []
-                    }
-                  ]
+                  "item": "minecraft:bread",
+                  "quantity": 6
                 }
               ],
-              "trader_exp": 20,
-              "max_uses": 5
+              "trader_exp": 1,
+              "max_uses": 16,
+              "reward_exp": true
             }
           ]
         }
-      ],
-      "total_exp_required": 60
+      ]
     },
     {
+      "total_exp_required": 10,
       "groups": [
         {
           "num_to_select": 1,
@@ -344,30 +114,149 @@
             {
               "wants": [
                 {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 16,
-                        "max": 16
-                      },
-                      "item": "minecraft:egg",
-                      "functions": []
-                    }
-                  ]
+                  "item": "minecraft:pumpkin",
+                  "quantity": 6,
+                  "price_multiplier": 0.05
                 }
               ],
               "gives": [
                 {
-                  "choice": [
+                  "item": "minecraft:emerald",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 10,
+              "max_uses": 12,
+              "reward_exp": true
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:emerald",
+                  "quantity": 1,
+                  "price_multiplier": 0.05
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:pumpkin_pie",
+                  "quantity": 4
+                }
+              ],
+              "trader_exp": 5,
+              "max_uses": 12,
+              "reward_exp": true
+            },
+            {
+              "wants": [
+                {
+                  "item": "minecraft:emerald",
+                  "quantity": 1,
+                  "price_multiplier": 0.05
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:apple",
+                  "quantity": 4
+                }
+              ],
+              "trader_exp": 5,
+              "max_uses": 16,
+              "reward_exp": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "total_exp_required": 70,
+      "groups": [
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:melon_block",
+                  "quantity": 4,
+                  "price_multiplier": 0.05
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:emerald",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 20,
+              "max_uses": 12,
+              "reward_exp": true
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:emerald",
+                  "quantity": 3,
+                  "price_multiplier": 0.05
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:cookie",
+                  "quantity": 18
+                }
+              ],
+              "trader_exp": 10,
+              "max_uses": 12,
+              "reward_exp": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "total_exp_required": 150,
+      "groups": [
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:emerald",
+                  "quantity": 1,
+                  "price_multiplier": 0.05
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:suspicious_stew:0",
+                  "quantity": 1,
+                  "functions": [
                     {
-                      "item": "minecraft:emerald",
-                      "functions": []
+                      "function": "random_aux_value",
+                      "values": {
+                        "min": 0,
+                        "max": 5
+                      }
                     }
                   ]
                 }
               ],
               "trader_exp": 15,
-              "max_uses": 5
+              "max_uses": 12,
+              "reward_exp": true
             }
           ]
         },
@@ -377,34 +266,27 @@
             {
               "wants": [
                 {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
+                  "item": "minecraft:emerald",
+                  "quantity": 1,
+                  "price_multiplier": 0.05
                 }
               ],
               "gives": [
                 {
-                  "choice": [
-                    {
-                      "item": "minecraft:cake",
-                      "functions": []
-                    }
-                  ]
+                  "item": "minecraft:cake",
+                  "quantity": 1
                 }
               ],
-              "trader_exp": 30,
-              "max_uses": 5
+              "trader_exp": 15,
+              "max_uses": 12,
+              "reward_exp": true
             }
           ]
         }
-      ],
-      "total_exp_required": 160
+      ]
     },
     {
+      "total_exp_required": 250,
       "groups": [
         {
           "num_to_select": 1,
@@ -412,98 +294,42 @@
             {
               "wants": [
                 {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
+                  "item": "minecraft:emerald",
+                  "quantity": 3,
+                  "price_multiplier": 0.05
                 }
               ],
               "gives": [
                 {
-                  "choice": [
-                    {
-                      "item": "minecraft:suspicious_stew",
-                      "functions": []
-                    }
-                  ]
+                  "item": "minecraft:golden_carrot",
+                  "quantity": 3
                 }
               ],
               "trader_exp": 30,
-              "max_uses": 5
+              "max_uses": 12,
+              "reward_exp": true
             },
             {
               "wants": [
                 {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 3,
-                        "max": 3
-                      },
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
+                  "item": "minecraft:emerald",
+                  "quantity": 4,
+                  "price_multiplier": 0.05
                 }
               ],
               "gives": [
                 {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 3,
-                        "max": 3
-                      },
-                      "item": "minecraft:golden_carrot",
-                      "functions": []
-                    }
-                  ]
+                  "item": "minecraft:speckled_melon",
+                  "quantity": 3
                 }
               ],
               "trader_exp": 30,
-              "max_uses": 5
-            },
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 3,
-                        "max": 3
-                      },
-                      "item": "minecraft:speckled_melon",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "trader_exp": 30,
-              "max_uses": 5
+              "max_uses": 12,
+              "reward_exp": true
             }
           ]
         }
-      ],
-      "total_exp_required": 310
+      ]
     }
   ]
 }

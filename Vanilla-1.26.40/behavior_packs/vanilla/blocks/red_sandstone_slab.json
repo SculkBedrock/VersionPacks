@@ -88,7 +88,8 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/red_sandstone_slab.json"
-      }
+      },
+      "sc:can_contain_liquid": true
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

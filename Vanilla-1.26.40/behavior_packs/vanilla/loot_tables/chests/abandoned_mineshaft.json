@@ -188,12 +188,46 @@
             }
           ],
           "weight": 10
+        },
+        {
+          "type": "item",
+          "name": "minecraft:glow_berries",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 3,
+                "max": 6
+              }
+            }
+          ],
+          "weight": 15
         }
       ]
     },
     {
       "rolls": 3,
       "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:music_disc_bounce",
+          "conditions": [
+            {
+              "condition": "biome_has_tag",
+              "tag": "sulfur_caves"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 1
+              }
+            }
+          ],
+          "weight": 10
+        },
         {
           "type": "item",
           "name": "minecraft:rail",

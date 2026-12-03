@@ -41,6 +41,42 @@
             "max_level": 5
           }
         }
+      },
+      "sc:liquid": {
+        "kind": "lava",
+        "tick_rate": 30,
+        "decay_per_block": 2,
+        "source_neighbors": 0,
+        "can_waterlog": false,
+        "still_block": "minecraft:lava",
+        "flowing_block": "minecraft:flowing_lava",
+        "source_merges_with": {
+          "water": "minecraft:obsidian"
+        },
+        "merges_with": {
+          "water": "minecraft:cobblestone"
+        },
+        "falling_merges_with": {
+          "water": "minecraft:stone"
+        },
+        "nether": {
+          "tick_rate": 10,
+          "decay_per_block": 1
+        }
+      },
+      "sc:replaceable": true,
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "permutations": [],

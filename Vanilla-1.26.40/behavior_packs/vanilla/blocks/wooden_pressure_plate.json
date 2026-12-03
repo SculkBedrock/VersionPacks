@@ -102,6 +102,19 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/wooden_pressure_plate.json"
+      },
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "permutations": [],

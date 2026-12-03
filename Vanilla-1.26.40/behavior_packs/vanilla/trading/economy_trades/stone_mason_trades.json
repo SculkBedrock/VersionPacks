@@ -32,7 +32,8 @@
                   ]
                 }
               ],
-              "max_uses": 6
+              "trader_exp": 2,
+              "max_uses": 16
             },
             {
               "wants": [
@@ -51,8 +52,8 @@
                   "choice": [
                     {
                       "quantity": {
-                        "min": 16,
-                        "max": 16
+                        "min": 10,
+                        "max": 10
                       },
                       "item": "minecraft:brick",
                       "functions": []
@@ -60,8 +61,7 @@
                   ]
                 }
               ],
-              "trader_exp": 2,
-              "max_uses": 5
+              "max_uses": 16
             }
           ]
         }
@@ -82,7 +82,7 @@
                         "min": 20,
                         "max": 20
                       },
-                      "item": "minecraft:stone:0",
+                      "item": "minecraft:stone",
                       "functions": [],
                       "price_multiplier": 0.05
                     }
@@ -99,8 +99,8 @@
                   ]
                 }
               ],
-              "trader_exp": 5,
-              "max_uses": 5
+              "trader_exp": 10,
+              "max_uses": 16
             },
             {
               "wants": [
@@ -122,38 +122,14 @@
                         "min": 4,
                         "max": 4
                       },
-                      "item": "minecraft:stonebrick:3",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stone:2",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stone:4",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stone:6",
+                      "item": "minecraft:chiseled_stone_bricks",
                       "functions": []
                     }
                   ]
                 }
               ],
-              "trader_exp": 10,
-              "max_uses": 5
+              "trader_exp": 5,
+              "max_uses": 16
             }
           ]
         }
@@ -174,7 +150,7 @@
                         "min": 16,
                         "max": 16
                       },
-                      "item": "minecraft:stone:1",
+                      "item": "minecraft:granite",
                       "functions": [],
                       "price_multiplier": 0.05
                     },
@@ -183,7 +159,7 @@
                         "min": 16,
                         "max": 16
                       },
-                      "item": "minecraft:stone:3",
+                      "item": "minecraft:diorite",
                       "functions": [],
                       "price_multiplier": 0.05
                     },
@@ -192,7 +168,7 @@
                         "min": 16,
                         "max": 16
                       },
-                      "item": "minecraft:stone:5",
+                      "item": "minecraft:andesite",
                       "functions": [],
                       "price_multiplier": 0.05
                     }
@@ -209,8 +185,8 @@
                   ]
                 }
               ],
-              "trader_exp": 10,
-              "max_uses": 5
+              "trader_exp": 20,
+              "max_uses": 16
             },
             {
               "wants": [
@@ -232,7 +208,7 @@
                         "min": 4,
                         "max": 4
                       },
-                      "item": "minecraft:stained_hardened_clay:0",
+                      "item": "minecraft:polished_granite",
                       "functions": []
                     },
                     {
@@ -240,7 +216,7 @@
                         "min": 4,
                         "max": 4
                       },
-                      "item": "minecraft:stained_hardened_clay:1",
+                      "item": "minecraft:polished_diorite",
                       "functions": []
                     },
                     {
@@ -248,7 +224,7 @@
                         "min": 4,
                         "max": 4
                       },
-                      "item": "minecraft:stained_hardened_clay:2",
+                      "item": "minecraft:polished_andesite",
                       "functions": []
                     },
                     {
@@ -256,115 +232,19 @@
                         "min": 4,
                         "max": 4
                       },
-                      "item": "minecraft:stained_hardened_clay:3",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:4",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:5",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:6",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:7",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:8",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:9",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:10",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:11",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:12",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:13",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:14",
-                      "functions": []
-                    },
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:stained_hardened_clay:15",
+                      "item": "minecraft:dripstone_block",
                       "functions": []
                     }
                   ]
                 }
               ],
-              "trader_exp": 20,
-              "max_uses": 5
+              "trader_exp": 10,
+              "max_uses": 16
             }
           ]
         }
       ],
-      "total_exp_required": 60
+      "total_exp_required": 70
     },
     {
       "groups": [
@@ -397,8 +277,8 @@
                   ]
                 }
               ],
-              "trader_exp": 15,
-              "max_uses": 5
+              "trader_exp": 30,
+              "max_uses": 12
             },
             {
               "wants": [
@@ -415,6 +295,70 @@
               "gives": [
                 {
                   "choice": [
+                    {
+                      "item": "minecraft:white_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:orange_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:magenta_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:light_blue_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:yellow_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:lime_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:pink_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:gray_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:light_gray_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:cyan_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:purple_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:blue_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:brown_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:green_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:red_terracotta",
+                      "functions": []
+                    },
+                    {
+                      "item": "minecraft:black_terracotta",
+                      "functions": []
+                    },
                     {
                       "item": "minecraft:black_glazed_terracotta",
                       "functions": []
@@ -482,13 +426,13 @@
                   ]
                 }
               ],
-              "trader_exp": 30,
-              "max_uses": 5
+              "trader_exp": 15,
+              "max_uses": 12
             }
           ]
         }
       ],
-      "total_exp_required": 160
+      "total_exp_required": 150
     },
     {
       "groups": [
@@ -511,23 +455,23 @@
                 {
                   "choice": [
                     {
-                      "item": "minecraft:quartz_block:0",
+                      "item": "minecraft:quartz_block",
                       "functions": []
                     },
                     {
-                      "item": "minecraft:quartz_block:2",
+                      "item": "minecraft:quartz_pillar",
                       "functions": []
                     }
                   ]
                 }
               ],
-              "trader_exp": 0,
-              "max_uses": 5
+              "trader_exp": 30,
+              "max_uses": 12
             }
           ]
         }
       ],
-      "total_exp_required": 310
+      "total_exp_required": 250
     }
   ]
 }

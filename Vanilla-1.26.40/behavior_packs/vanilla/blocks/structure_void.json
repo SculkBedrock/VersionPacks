@@ -22,6 +22,20 @@
             "max_level": 5
           }
         }
+      },
+      "sc:replaceable": true,
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "permutations": [],

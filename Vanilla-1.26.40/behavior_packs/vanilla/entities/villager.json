@@ -3,10 +3,8 @@
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:villager",
-      "is_experimental": false,
       "is_summonable": true,
-      "is_spawnable": true,
-      "spawn_category": "misc"
+      "is_spawnable": true
     },
     "components": {
       "minecraft:annotation.open_door": {},
@@ -28,12 +26,6 @@
                       "subject": 1,
                       "operator": 0,
                       "value": "zombie_villager"
-                    },
-                    {
-                      "test": "is_family",
-                      "subject": 1,
-                      "operator": 0,
-                      "value": "zombie_pigman"
                     },
                     {
                       "test": "is_family",
@@ -84,15 +76,11 @@
         "priority": 6
       },
       "minecraft:behavior.panic": {
-        "damage_sources": [
-          "fire",
-          "fire_tick",
-          "magma"
-        ],
         "priority": 3,
         "speed_multiplier": 0.6
       },
       "minecraft:behavior.pickup_items": {
+        "can_pickup_to_hand_or_equipment": false,
         "goal_radius": 2,
         "priority": 9,
         "max_dist": 3,
@@ -148,7 +136,6 @@
         "priority": 1
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "suffocate_time": 0,
         "total_supply": 15
       },
@@ -157,6 +144,7 @@
         "height": 1.9,
         "width": 0.6
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:damage_sensor": {
         "triggers": [
           {
@@ -219,6 +207,7 @@
         "inventory_size": 8,
         "private": true
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
       "minecraft:movement": {
         "value": 0.5
@@ -292,16 +281,14 @@
           "speed_multiplier": 0.32
         },
         "minecraft:behavior.take_flower": {
-          "filters": [
-            {
-              "all_of": [
-                {
-                  "test": "is_daytime",
-                  "value": true
-                }
-              ]
-            }
-          ],
+          "filters": {
+            "all_of": [
+              {
+                "test": "is_daytime",
+                "value": true
+              }
+            ]
+          },
           "priority": 7
         },
         "minecraft:is_baby": {},
@@ -360,31 +347,39 @@
           "items": [
             {
               "item": "minecraft:bread",
+              "stored_in_inventory": true,
               "surplus_amount": 6,
               "want_amount": 3
             },
             {
               "item": "minecraft:carrot",
+              "stored_in_inventory": true,
               "surplus_amount": 4,
               "want_amount": 60
             },
             {
               "item": "minecraft:potato",
+              "stored_in_inventory": true,
               "surplus_amount": 24,
               "want_amount": 60
             },
             {
               "item": "minecraft:beetroot",
+              "stored_in_inventory": true,
               "surplus_amount": 24,
               "want_amount": 60
             },
             {
               "item": "minecraft:wheat_seeds",
+              "pickup_only": true,
+              "stored_in_inventory": true,
               "surplus_amount": 64,
               "want_amount": 64
             },
             {
               "item": "minecraft:beetroot_seeds",
+              "pickup_only": true,
+              "stored_in_inventory": true,
               "surplus_amount": 64,
               "want_amount": 64
             },
@@ -392,6 +387,7 @@
               "craft_into": "minecraft:bread",
               "want_amount": 45,
               "item": "minecraft:wheat",
+              "stored_in_inventory": true,
               "surplus_amount": 18
             }
           ]
@@ -402,21 +398,25 @@
           "items": [
             {
               "item": "minecraft:bread",
+              "stored_in_inventory": true,
               "surplus_amount": 6,
               "want_amount": 3
             },
             {
               "item": "minecraft:carrot",
+              "stored_in_inventory": true,
               "surplus_amount": 24,
               "want_amount": 12
             },
             {
               "item": "minecraft:potato",
+              "stored_in_inventory": true,
               "surplus_amount": 24,
               "want_amount": 12
             },
             {
               "item": "minecraft:beetroot",
+              "stored_in_inventory": true,
               "surplus_amount": 24,
               "want_amount": 12
             }
@@ -551,6 +551,25 @@
         },
         "minecraft:variant": {
           "value": 1
+        }
+      },
+      "minecraft:celebrate": {
+        "minecraft:behavior.celebrate_survive": {
+          "duration": 30,
+          "fireworks_interval": {
+            "range_max": 7,
+            "range_min": 2
+          },
+          "on_celebration_end_event": {
+            "event": "minecraft:stop_celebrating",
+            "target": "self"
+          },
+          "priority": 5
+        },
+        "minecraft:behavior.move_outdoors": {
+          "priority": 2,
+          "speed_multiplier": 0.8,
+          "timeout_cooldown": 8
         }
       },
       "shepherd": {
@@ -1323,6 +1342,20 @@
             "weight": 20
           }
         ]
+      },
+      "minecraft:start_celebrating": { // Event must be called exactly this for village to fire it when a raid is won
+        "add": {
+          "component_groups": [
+            "minecraft:celebrate"
+          ]
+        }
+      },
+      "minecraft:stop_celebrating": {
+        "remove": {
+          "component_groups": [
+            "minecraft:celebrate"
+          ]
+        }
       }
     }
   }

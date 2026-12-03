@@ -9,6 +9,7 @@
       "spawn_category": "misc"
     },
     "components": {
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:physics": {
         "has_collision": false
       }

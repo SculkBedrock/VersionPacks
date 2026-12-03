@@ -83,7 +83,8 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/crimson_fence.json"
-      }
+      },
+      "sc:can_contain_liquid": true
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

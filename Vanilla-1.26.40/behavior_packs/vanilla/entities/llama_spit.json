@@ -13,6 +13,13 @@
         "height": 0.31,
         "width": 0.31
       },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
+      },
       "minecraft:physics": {},
       "minecraft:projectile": {
         "anchor": 1,

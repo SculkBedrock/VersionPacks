@@ -3,7 +3,6 @@
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:ghast",
-      "is_experimental": false,
       "is_summonable": true,
       "is_spawnable": true,
       "spawn_category": "monster"
@@ -13,16 +12,19 @@
         "priority": 0
       },
       "minecraft:behavior.float_wander": {
+        "float_duration": [
+          2,
+          7
+        ],
         "float_wander_has_move_control": false,
+        "random_reselect": true,
         "must_reach": true,
-        "priority": 2,
-        "use_home_position_restriction": false
+        "priority": 2
       },
       "minecraft:behavior.hurt_by_target": {
         "priority": 1
       },
       "minecraft:behavior.nearest_attackable_target": {
-        "set_persistent": true,
         "must_see": true,
         "entity_types": [
           {
@@ -45,19 +47,20 @@
         "attack_radius": 64,
         "charge_charged_trigger": 1,
         "priority": 1,
-        "set_persistent": true,
         "charge_shoot_trigger": 2
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "suffocate_time": 0,
         "total_supply": 15
       },
       "minecraft:can_fly": {},
+      "minecraft:cannot_be_attacked": {},
       "minecraft:collision_box": {
         "height": 4,
-        "width": 4
+        // The extra 0.02 prevents the Ghast from spawning in areas where it would suffocate.
+        "width": 4.02
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:damage_sensor": {
         "triggers": {
           "cause": "fall",
@@ -65,48 +68,12 @@
         }
       },
       "minecraft:despawn": {
-        "filters": [
-          {
-            "all_of": [
-              {
-                "test": "is_persistent",
-                "value": false
-              },
-              {
-                "operator": ">=",
-                "test": "light_level",
-                "value": 8
-              },
-              {
-                "test": "is_daytime",
-                "value": true
-              },
-              {
-                "subject": "self",
-                "test": "inactivity_timer",
-                "value": 600
-              },
-              {
-                "test": "random_chance",
-                "value": 50
-              },
-              {
-                "operator": ">",
-                "test": "distance_to_nearest_player",
-                "value": 54
-              },
-              {
-                "test": "surface_mob",
-                "value": true
-              }
-            ]
-          }
-        ]
+        "despawn_from_distance": {}
       },
       "minecraft:experience_reward": {
         "on_death": {
           "expression": "query.last_hit_by_player ? 5 + (query.equipment_count * Math.Random(1,3)) : 0",
-          "version": 0
+          "version": 12
         }
       },
       "minecraft:fire_immune": {},
@@ -118,6 +85,7 @@
         "max": 10,
         "value": 10
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/ghast.json"

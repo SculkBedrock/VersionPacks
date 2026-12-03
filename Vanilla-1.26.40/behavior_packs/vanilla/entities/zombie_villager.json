@@ -9,9 +9,11 @@
       "spawn_category": "monster"
     },
     "components": {
-      "minecraft:annotation.break_door": {},
       "minecraft:attack": {
         "damage": 3
+      },
+      "minecraft:behavior.equip_item": {
+        "priority": 3
       },
       "minecraft:behavior.hurt_by_target": {
         "priority": 1
@@ -22,15 +24,15 @@
           "max": 2
         },
         "look_distance": 6,
-        "priority": 9
+        "priority": 10
       },
       // Zombie_villager Behaviors
-      "minecraft:behavior.melee_attack": {
+      "minecraft:behavior.melee_box_attack": {
+        "can_spread_on_fire": true,
         "priority": 6
       },
       "minecraft:behavior.nearest_attackable_target": {
         "reselect_targets": true,
-        "set_persistent": true,
         "must_see": true,
         "entity_types": [
           {
@@ -108,23 +110,33 @@
         ],
         "priority": 2
       },
+      "minecraft:behavior.pickup_items": {
+        "can_pickup_any_item": true,
+        "excluded_items": [
+          "minecraft:glow_ink_sac"
+        ],
+        "pickup_based_on_chance": false,
+        "goal_radius": 2,
+        "priority": 8,
+        "max_dist": 3,
+        "speed_multiplier": 1
+      },
       "minecraft:behavior.random_look_around": {
-        "priority": 9
+        "priority": 11
       },
       "minecraft:behavior.random_stroll": {
-        "priority": 8,
+        "priority": 9,
         "speed_multiplier": 1
       },
       "minecraft:behavior.stomp_turtle_egg": {
         "goal_radius": 1.14,
         "priority": 4,
-        "search_height": 3,
+        "search_height": 2,
         "interval": 20,
-        "search_range": 24,
+        "search_range": 10,
         "speed_multiplier": 1
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "breathes_water": true,
         "suffocate_time": 0,
         "total_supply": 15
@@ -135,42 +147,14 @@
         "height": 1.9,
         "width": 0.6
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:despawn": {
-        "filters": [
+        "despawn_from_distance": {}
+      },
+      "minecraft:equip_item": {
+        "excluded_items": [
           {
-            "all_of": [
-              {
-                "test": "is_persistent",
-                "value": false
-              },
-              {
-                "operator": ">=",
-                "test": "light_level",
-                "value": 8
-              },
-              {
-                "test": "is_daytime",
-                "value": true
-              },
-              {
-                "subject": "self",
-                "test": "inactivity_timer",
-                "value": 600
-              },
-              {
-                "test": "random_chance",
-                "value": 50
-              },
-              {
-                "operator": ">",
-                "test": "distance_to_nearest_player",
-                "value": 54
-              },
-              {
-                "test": "surface_mob",
-                "value": true
-              }
-            ]
+            "item": "minecraft:banner:15"
           }
         ]
       },
@@ -219,6 +203,7 @@
           "use_item": true
         }
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/zombie.json"
@@ -237,6 +222,215 @@
       "minecraft:pushable": {
         "is_pushable": true,
         "is_pushable_by_piston": true
+      },
+      "minecraft:shareables": {
+        "items": [
+          {
+            "item": "minecraft:netherite_sword",
+            "priority": 0,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:diamond_sword",
+            "priority": 1,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:iron_sword",
+            "priority": 2,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:stone_sword",
+            "priority": 3,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:golden_sword",
+            "priority": 4,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:wooden_sword",
+            "priority": 5,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:netherite_helmet",
+            "priority": 0,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:diamond_helmet",
+            "priority": 1,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:iron_helmet",
+            "priority": 2,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:chainmail_helmet",
+            "priority": 3,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:golden_helmet",
+            "priority": 4,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:leather_helmet",
+            "priority": 5,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:turtle_helmet",
+            "priority": 6,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:skull:0",
+            "priority": 7,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:skull:1",
+            "priority": 7,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:carved_pumpkin",
+            "priority": 7,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:netherite_chestplate",
+            "priority": 0,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:diamond_chestplate",
+            "priority": 1,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:iron_chestplate",
+            "priority": 2,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:chainmail_chestplate",
+            "priority": 3,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:golden_chestplate",
+            "priority": 4,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:leather_chestplate",
+            "priority": 5,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:netherite_leggings",
+            "priority": 0,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:diamond_leggings",
+            "priority": 1,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:iron_leggings",
+            "priority": 2,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:chainmail_leggings",
+            "priority": 3,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:golden_leggings",
+            "priority": 4,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:leather_leggings",
+            "priority": 5,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:netherite_boots",
+            "priority": 0,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:diamond_boots",
+            "priority": 1,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:iron_boots",
+            "priority": 2,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:chainmail_boots",
+            "priority": 3,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:golden_boots",
+            "priority": 4,
+            "surplus_amount": 1,
+            "want_amount": 1
+          },
+          {
+            "item": "minecraft:leather_boots",
+            "priority": 5,
+            "surplus_amount": 1,
+            "want_amount": 1
+          }
+        ],
+        "singular_pickup": true
       }
     },
     "component_groups": {
@@ -250,7 +444,7 @@
         "minecraft:experience_reward": {
           "on_death": {
             "expression": "query.last_hit_by_player ? 5 + (query.equipment_count * Math.Random(1,3)) : 0",
-            "version": 0
+            "version": 12
           }
         },
         "minecraft:movement": {
@@ -291,6 +485,9 @@
           "value": 3
         }
       },
+      "can_break_doors": {
+        "minecraft:annotation.break_door": {}
+      },
       "cartographer": {
         "minecraft:type_family": {
           "family": [
@@ -310,7 +507,7 @@
         "minecraft:experience_reward": {
           "on_death": {
             "expression": "query.last_hit_by_player ? 12 + (query.equipment_count * Math.Random(1,3)) : 0",
-            "version": 0
+            "version": 12
           }
         },
         "minecraft:is_baby": {},
@@ -827,6 +1024,21 @@
               "operator": "!=",
               "value": "minecraft:variant"
             }
+          },
+          {
+            "randomize": [
+              {
+                "add": {
+                  "component_groups": [
+                    "can_break_doors"
+                  ]
+                },
+                "weight": 10
+              },
+              {
+                "weight": 90
+              }
+            ]
           }
         ]
       },

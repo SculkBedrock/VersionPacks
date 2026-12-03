@@ -17,6 +17,7 @@
       }
     },
     "components": {
+      "sc:can_contain_liquid": true,
       "minecraft:destructible_by_mining": {
         "value": 0.0
       },

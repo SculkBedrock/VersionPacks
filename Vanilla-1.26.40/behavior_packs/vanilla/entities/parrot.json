@@ -3,33 +3,20 @@
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:parrot",
-      "is_experimental": false,
       "is_summonable": true,
       "is_spawnable": true,
       "spawn_category": "creature"
     },
     "components": {
+      "minecraft:balloonable": {},
       "minecraft:behavior.float": {
-        "priority": 0
-      },
-      "minecraft:behavior.look_at_player": {
-        "look_time": {
-          "min": 1,
-          "max": 2
-        },
         "priority": 1
       },
       "minecraft:behavior.panic": {
-        "damage_sources": [
-          "fire",
-          "fire_tick",
-          "magma"
-        ],
-        "priority": 0,
+        "priority": 1,
         "speed_multiplier": 1.25
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "suffocate_time": 0,
         "total_supply": 15
       },
@@ -38,6 +25,7 @@
         "height": 1,
         "width": 0.5
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:damage_sensor": {
         "triggers": {
           "cause": "fall",
@@ -45,35 +33,10 @@
         }
       },
       "minecraft:despawn": {
-        "filters": [
-          {
-            "all_of": [
-              {
-                "test": "is_persistent",
-                "value": false
-              },
-              {
-                "operator": "<",
-                "test": "light_level",
-                "value": 8
-              },
-              {
-                "subject": "self",
-                "test": "inactivity_timer",
-                "value": 600
-              },
-              {
-                "test": "random_chance",
-                "value": 50
-              },
-              {
-                "operator": ">",
-                "test": "distance_to_nearest_player",
-                "value": 54
-              }
-            ]
-          }
-        ]
+        "despawn_from_distance": {}
+      },
+      "minecraft:game_event_movement_tracking": {
+        "emit_flap": true
       },
       "minecraft:healable": {
         "filters": {
@@ -115,13 +78,16 @@
           }
         ]
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
+      "minecraft:leashable": {},
       "minecraft:movement": {
         "value": 0.4
       },
       "minecraft:movement.fly": {},
       "minecraft:nameable": {},
       "minecraft:navigation.fly": {
+        "can_path_from_air": true,
         "can_path_over_water": true
       },
       "minecraft:physics": {},
@@ -135,9 +101,10 @@
         "minecraft:experience_reward": {
           "on_death": {
             "expression": "query.last_hit_by_player ? Math.Random(1,3) : 0",
-            "version": 0
+            "version": 12
           }
         },
+        "minecraft:leashable_to": {},
         "minecraft:loot": {
           "table": "loot_tables/entities/parrot.json"
         }
@@ -145,42 +112,6 @@
       "minecraft:parrot_blue": {
         "minecraft:variant": {
           "value": 1
-        }
-      },
-      "minecraft:parrot_wild": {
-        "minecraft:behavior.follow_mob": {
-          "priority": 3,
-          "search_range": 20,
-          "speed_multiplier": 1.0,
-          "stop_distance": 3
-        },
-        "minecraft:behavior.random_fly": {
-          "avoid_damage_blocks": true,
-          "priority": 2,
-          "can_land_on_trees": true,
-          "speed_multiplier": 1.0,
-          "y_offset": 0,
-          "xz_dist": 15,
-          "y_dist": 1
-        },
-        "minecraft:tameable": {
-          "probability": 0.33,
-          "tame_event": {
-            "event": "minecraft:on_tame",
-            "target": "self"
-          },
-          "tame_items": [
-            "wheat_seeds",
-            "pumpkin_seeds",
-            "melon_seeds",
-            "beetroot_seeds"
-          ]
-        },
-        "minecraft:type_family": {
-          "family": [
-            "parrot_wild",
-            "mob"
-          ]
         }
       },
       "minecraft:parrot_cyan": {
@@ -203,30 +134,149 @@
           "value": 4
         }
       },
+      "minecraft:parrot_not_riding_player": {
+        "minecraft:behavior.look_at_player": {
+          "look_time": {
+            "min": 1,
+            "max": 2
+          },
+          "priority": 2
+        },
+        "minecraft:entity_sensor": {
+          "relative_range": false,
+          "subsensors": [
+            {
+              "event": "minecraft:on_riding_player",
+              "event_filters": {
+                "all_of": [
+                  {
+                    "test": "is_riding",
+                    "operator": "equals",
+                    "subject": "self",
+                    "value": true
+                  },
+                  {
+                    "test": "has_component",
+                    "operator": "equals",
+                    "subject": "self",
+                    "value": "minecraft:behavior.look_at_player"
+                  }
+                ]
+              },
+              "range": [
+                2.0,
+                2.0
+              ]
+            }
+          ]
+        }
+      },
+      "minecraft:parrot_riding_player": {
+        "minecraft:entity_sensor": {
+          "relative_range": false,
+          "subsensors": [
+            {
+              "event": "minecraft:on_not_riding_player",
+              "event_filters": {
+                "all_of": [
+                  {
+                    "test": "is_riding",
+                    "operator": "equals",
+                    "subject": "self",
+                    "value": false
+                  },
+                  {
+                    "test": "has_component",
+                    "operator": "not",
+                    "subject": "self",
+                    "value": "minecraft:behavior.look_at_player"
+                  }
+                ]
+              },
+              "range": [
+                2.0,
+                2.0
+              ]
+            }
+          ]
+        }
+      },
       "minecraft:parrot_tame": {
         "minecraft:behavior.find_mount": {
           "avoid_water": true,
           "mount_distance": 2.0,
-          "priority": 3,
+          "priority": 4,
           "start_delay": 100,
           "target_needed": false,
           "within_radius": 16
         },
         "minecraft:behavior.follow_owner": {
-          "post_teleport_distance": 1,
-          "priority": 2,
+          "priority": 3,
           "speed_multiplier": 1.0,
           "start_distance": 5,
           "stop_distance": 1
         },
         "minecraft:behavior.stay_while_sitting": {
-          "priority": 1
+          "priority": 2
+        },
+        "minecraft:behavior.teleport_to_owner": {
+          "filters": {
+            "all_of": [
+              {
+                "test": "owner_distance",
+                "operator": ">",
+                "value": 12
+              },
+              {
+                "test": "is_panicking"
+              }
+            ]
+          },
+          "priority": 0
         },
         "minecraft:is_tamed": {},
         "minecraft:sittable": {},
         "minecraft:type_family": {
           "family": [
             "parrot_tame",
+            "mob"
+          ]
+        }
+      },
+      "minecraft:parrot_wild": {
+        "minecraft:behavior.follow_mob": {
+          "priority": 4,
+          "search_range": 20,
+          "speed_multiplier": 1.0,
+          "stop_distance": 3
+        },
+        "minecraft:behavior.random_fly": {
+          "priority": 3,
+          "avoid_damage_blocks": true,
+          "can_land_on_trees": true,
+          "y_offset": 0,
+          "speed_multiplier": 1.0,
+          "xz_dist": 15,
+          "y_dist": 1
+        },
+        "minecraft:tameable": {
+          "probability": 0.33,
+          "tame_items": [
+            "wheat_seeds",
+            "pumpkin_seeds",
+            "melon_seeds",
+            "beetroot_seeds",
+            "pitcher_pod",
+            "torchflower_seeds"
+          ],
+          "tame_event": {
+            "event": "minecraft:on_tame",
+            "target": "self"
+          }
+        },
+        "minecraft:type_family": {
+          "family": [
+            "parrot_wild",
             "mob"
           ]
         }
@@ -240,7 +290,8 @@
               "component_groups": [
                 "minecraft:parrot_red",
                 "minecraft:parrot_adult",
-                "minecraft:parrot_wild"
+                "minecraft:parrot_wild",
+                "minecraft:parrot_not_riding_player"
               ]
             },
             "weight": 20
@@ -250,7 +301,8 @@
               "component_groups": [
                 "minecraft:parrot_blue",
                 "minecraft:parrot_adult",
-                "minecraft:parrot_wild"
+                "minecraft:parrot_wild",
+                "minecraft:parrot_not_riding_player"
               ]
             },
             "weight": 20
@@ -260,7 +312,8 @@
               "component_groups": [
                 "minecraft:parrot_green",
                 "minecraft:parrot_adult",
-                "minecraft:parrot_wild"
+                "minecraft:parrot_wild",
+                "minecraft:parrot_not_riding_player"
               ]
             },
             "weight": 20
@@ -270,7 +323,8 @@
               "component_groups": [
                 "minecraft:parrot_cyan",
                 "minecraft:parrot_adult",
-                "minecraft:parrot_wild"
+                "minecraft:parrot_wild",
+                "minecraft:parrot_not_riding_player"
               ]
             },
             "weight": 20
@@ -280,7 +334,8 @@
               "component_groups": [
                 "minecraft:parrot_silver",
                 "minecraft:parrot_adult",
-                "minecraft:parrot_wild"
+                "minecraft:parrot_wild",
+                "minecraft:parrot_not_riding_player"
               ]
             },
             "weight": 20
@@ -296,6 +351,30 @@
         "remove": {
           "component_groups": [
             "minecraft:parrot_wild"
+          ]
+        }
+      },
+      "minecraft:on_not_riding_player": {
+        "add": {
+          "component_groups": [
+            "minecraft:parrot_not_riding_player"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "minecraft:parrot_riding_player"
+          ]
+        }
+      },
+      "minecraft:on_riding_player": {
+        "add": {
+          "component_groups": [
+            "minecraft:parrot_riding_player"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "minecraft:parrot_not_riding_player"
           ]
         }
       }

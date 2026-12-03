@@ -1,5 +1,5 @@
 {
-    "format_version": "1.12",
+    "format_version": "1.20.10",
     "minecraft:recipe_shaped": {
         "description": {
             "identifier": "minecraft:loom"
@@ -16,12 +16,17 @@
                 "item": "minecraft:string"
             },
             "B": {
-                "item": "minecraft:planks"
+                "tag": "minecraft:planks"
             }
         },
+        "unlock": [
+          {
+            "item": "minecraft:string"
+          }
+        ],
         "result": {
-            "item": "loom",
-            "count": 1
-        }
+            "item": "loom"
+        },
+        "priority": -1
     }
 }

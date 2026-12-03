@@ -39,8 +39,7 @@
           "forest",
           "monster",
           "overworld",
-          "bee_habitat",
-          "has_structure_trail_ruins"
+          "bee_habitat"
         ]
       }
     }

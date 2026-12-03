@@ -1,23 +1,47 @@
 {
-  "format_version": "1.26.0",
+  "format_version": "1.26.30",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:boat",
-      "is_experimental": false,
       "is_summonable": true,
-      "is_spawnable": false,
-      "spawn_category": "misc"
+      "is_spawnable": false
     },
     "components": {
+      "minecraft:balloonable": {},
       "minecraft:buoyant": {
+        "apply_gravity": true,
+        "base_buoyancy": 1.0,
+        "big_wave_probability": 0.03,
+        "big_wave_speed": 10.0,
         "liquid_blocks": [
           "minecraft:water",
           "minecraft:flowing_water"
-        ]
+        ],
+        "movement_type": "waves"
       },
       "minecraft:collision_box": {
         "height": 0.455,
         "width": 1.4
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "conditional_values": [
+          {
+            "conditional_values": [
+              {
+                "subject": "self",
+                "test": "is_moving"
+              }
+            ],
+            "max_dropped_ticks": 0,
+            "max_optimized_distance": 0.0,
+            "use_motion_prediction_hints": true
+          }
+        ],
+        "default_values": {
+          "max_dropped_ticks": 20,
+          "max_optimized_distance": 60.0,
+          "use_motion_prediction_hints": true
+        }
       },
       "minecraft:hurt_on_condition": {
         "damage_conditions": [
@@ -25,10 +49,8 @@
             "cause": "lava",
             "damage_per_tick": 4,
             "filters": {
-              "operator": "==",
-              "test": "in_lava",
               "subject": "self",
-              "value": true
+              "test": "in_lava"
             }
           }
         ]
@@ -72,30 +94,68 @@
       "minecraft:is_collidable": {},
       "minecraft:is_stackable": {},
       "minecraft:leashable": {
-        "can_be_cut": false,
-        "can_be_stolen": false,
-        "on_unleash_interact_only": true,
         "presets": [
           {
-            "hard_distance": 6.0,
-            "max_distance": 10.0,
-            "spring_type": "bouncy",
-            "soft_distance": 4.0
+            "filter": {
+              "subject": "other",
+              "test": "is_family",
+              "value": "happy_ghast"
+            },
+            "rotation_adjustment": 90,
+            "spring_type": "quad_dampened"
+          },
+          {
+            "hard_distance": 4.0,
+            "rotation_adjustment": 90,
+            "soft_distance": 2.0
           }
         ]
       },
+      "minecraft:leashable_to": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/boat.json"
       },
       "minecraft:physics": {},
-      "minecraft:pushable": {
-        "is_pushable": true,
-        "is_pushable_by_piston": true
+      "minecraft:pushable_by_entity": {
+        "presets": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "sulfur_cube"
+                },
+                {
+                  "test": "enum_property",
+                  "subject": "other",
+                  "domain": "minecraft:sulfur_cube_archetype",
+                  "operator": "not",
+                  "value": "none"
+                },
+                {
+                  "test": "is_controlling_passenger_family",
+                  "subject": "self",
+                  "value": "player"
+                }
+              ]
+            },
+            "push_mode": "none"
+          },
+          {
+            "push_mode": "legacy_boat",
+            "strength_multiplier": 0.1,
+            "min_distance": 0.55,
+            "push_scale_self": 0.5,
+            "push_scale_other": 0.25
+          }
+        ]
+      },
+      "minecraft:pushable_by_block": {
       },
       "minecraft:rideable": {
         "interact_text": "action.interact.ride.boat",
-        "pull_in_entities": true,
-        "seat_count": 2,
+        "passenger_max_width": 1.375,
         "seats": [
           {
             "lock_rider_rotation": 90,
@@ -117,7 +177,7 @@
               -0.2,
               0.0
             ],
-            "rotate_rider_by": -90
+            "rotate_rider_by": "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman', 'happy_ghast') ? -90 : 0"
           },
           {
             "lock_rider_rotation": 90,
@@ -127,9 +187,12 @@
               -0.6,
               -0.2,
               0.0
-            ]
+            ],
+            "rotate_rider_by": "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman', 'happy_ghast') ? -90 : 0"
           }
-        ]
+        ],
+        "pull_in_entities": true,
+        "seat_count": 2
       },
       "minecraft:type_family": {
         "family": [
@@ -141,12 +204,14 @@
     "component_groups": {
       "minecraft:above_bubble_column_down": {
         "minecraft:buoyant": {
-          "drag_down_on_buoyancy_removed": 0.699999988079071,
+          "apply_gravity": true,
+          "base_buoyancy": 1.0,
           "liquid_blocks": [
             "minecraft:water",
             "minecraft:flowing_water"
           ],
-          "simulate_waves": false
+          "drag_down_on_buoyancy_removed": 0.7,
+          "movement_type": "none"
         },
         "minecraft:out_of_control": {},
         "minecraft:timer": {
@@ -160,66 +225,146 @@
       },
       "minecraft:above_bubble_column_up": {
         "minecraft:buoyant": {
-          "drag_down_on_buoyancy_removed": 0.699999988079071,
+          "apply_gravity": true,
+          "base_buoyancy": 1.0,
           "liquid_blocks": [
             "minecraft:water",
             "minecraft:flowing_water"
           ],
-          "simulate_waves": false
+          "drag_down_on_buoyancy_removed": 0.7,
+          "movement_type": "none"
         },
         "minecraft:out_of_control": {}
       },
-      "minecraft:can_ride": {
+      "minecraft:can_ride_bamboo": {
         "minecraft:rideable": {
           "interact_text": "action.interact.ride.boat",
-          "pull_in_entities": true,
-          "seat_count": 2,
           "seats": [
             {
-              "lock_rider_rotation": 90,
               "min_rider_count": 0,
+              "lock_rider_rotation": 90,
+              "position": [
+                0.0,
+                0.1,
+                0.0
+              ],
               "max_rider_count": 1,
+              "rotate_rider_by": -90
+            },
+            {
+              "min_rider_count": 2,
+              "lock_rider_rotation": 90,
+              "position": [
+                0.2,
+                0.1,
+                0.0
+              ],
+              "max_rider_count": 2,
+              "rotate_rider_by": "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman', 'happy_ghast') ? -90 : 0"
+            },
+            {
+              "min_rider_count": 2,
+              "lock_rider_rotation": 90,
+              "position": [
+                -0.6,
+                0.1,
+                0.0
+              ],
+              "max_rider_count": 2,
+              "rotate_rider_by": "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman', 'happy_ghast') ? -90 : 0"
+            }
+          ],
+          "passenger_max_width": 1.375,
+          "pull_in_entities": true,
+          "seat_count": 2
+        }
+      },
+      "minecraft:can_ride_default": {
+        "minecraft:rideable": {
+          "interact_text": "action.interact.ride.boat",
+          "seats": [
+            {
+              "min_rider_count": 0,
+              "lock_rider_rotation": 90,
               "position": [
                 0.0,
                 -0.2,
                 0.0
               ],
+              "max_rider_count": 1,
               "rotate_rider_by": -90
             },
             {
-              "lock_rider_rotation": 90,
               "min_rider_count": 2,
-              "max_rider_count": 2,
+              "lock_rider_rotation": 90,
               "position": [
                 0.2,
                 -0.2,
                 0.0
               ],
-              "rotate_rider_by": -90
+              "max_rider_count": 2,
+              "rotate_rider_by": "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman', 'happy_ghast') ? -90 : 0"
             },
             {
-              "lock_rider_rotation": 90,
               "min_rider_count": 2,
-              "max_rider_count": 2,
+              "lock_rider_rotation": 90,
               "position": [
                 -0.6,
                 -0.2,
                 0.0
-              ]
+              ],
+              "max_rider_count": 2,
+              "rotate_rider_by": "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman', 'happy_ghast') ? -90 : 0"
             }
-          ]
+          ],
+          "passenger_max_width": 1.375,
+          "pull_in_entities": true,
+          "seat_count": 2
         }
       },
       "minecraft:floating": {
         "minecraft:buoyant": {
+          "apply_gravity": true,
+          "big_wave_probability": 0.03,
+          "base_buoyancy": 1.0,
+          "big_wave_speed": 10.0,
           "liquid_blocks": [
             "minecraft:water",
             "minecraft:flowing_water"
-          ]
+          ],
+          "movement_type": "waves"
         }
       }
     },
     "events": {
+      "minecraft:add_can_ride": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "is_variant",
+              "operator": "!=",
+              "value": 7
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:can_ride_default"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "is_variant",
+              "operator": "==",
+              "value": 7
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:can_ride_bamboo"
+              ]
+            }
+          }
+        ]
+      },
       "minecraft:entered_bubble_column_down": {
         "add": {
           "component_groups": [
@@ -235,8 +380,7 @@
       "minecraft:exited_bubble_column": {
         "add": {
           "component_groups": [
-            "minecraft:floating",
-            "minecraft:can_ride"
+            "minecraft:floating"
           ]
         },
         "remove": {
@@ -244,7 +388,8 @@
             "minecraft:above_bubble_column_down",
             "minecraft:above_bubble_column_up"
           ]
-        }
+        },
+        "trigger": "minecraft:add_can_ride"
       },
       "minecraft:entered_bubble_column_up": {
         "add": {
@@ -258,11 +403,15 @@
           ]
         }
       },
+      "minecraft:entity_spawned": {
+        "trigger": "minecraft:add_can_ride"
+      },
       "minecraft:sink": {
         "remove": {
           "component_groups": [
             "minecraft:floating",
-            "minecraft:can_ride",
+            "minecraft:can_ride_default",
+            "minecraft:can_ride_bamboo",
             "minecraft:above_bubble_column_down",
             "minecraft:above_bubble_column_up"
           ]

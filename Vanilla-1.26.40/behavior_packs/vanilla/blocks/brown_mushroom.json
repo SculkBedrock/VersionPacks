@@ -83,6 +83,19 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/brown_mushroom.json"
+      },
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "permutations": [],

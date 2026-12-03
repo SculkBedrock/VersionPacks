@@ -22,6 +22,40 @@
         },
 
         "minecraft:weight": {
+          "default": 5
+        },
+
+        "minecraft:density_limit": {
+          "surface": 5
+        },
+
+        "minecraft:herd": {
+          "min_size": 2,
+          "max_size": 4,
+          "initial_event": "minecraft:as_rider",
+          "initial_event_count": 1
+        },
+
+        "minecraft:biome_filter": {
+          "test": "has_biome_tag", "operator": "==", "value": "ocean"
+        }
+      },
+      {
+        "minecraft:spawns_on_surface": {},
+        "minecraft:spawns_underwater": {},
+
+        "minecraft:brightness_filter": {
+          "min": 0,
+          "max": 7,
+          "adjust_for_weather": true
+        },
+
+        "minecraft:difficulty_filter": {
+          "min": "easy",
+          "max": "hard"
+        },
+
+        "minecraft:weight": {
           "default": 100
         },
 
@@ -35,12 +69,12 @@
         },
 
         "minecraft:biome_filter": {
-          "test": "has_biome_tag", "operator": "==", "value": "ocean" 
+          "test": "has_biome_tag", "operator": "==", "value": "ocean"
         }
       },
       {
-        "minecraft:spawns_on_surface": { },
-        "minecraft:spawns_underwater": { },
+        "minecraft:spawns_on_surface": {},
+        "minecraft:spawns_underwater": {},
 
         "minecraft:brightness_filter": {
           "min": 0,
@@ -62,12 +96,44 @@
         },
 
         "minecraft:herd": {
+          "min_size": 1,
+          "max_size": 1
+        },
+
+        "minecraft:biome_filter": {
+          "test": "has_biome_tag", "operator": "==", "value": "river"
+        }
+      },
+      {
+        "minecraft:spawns_underground": {},
+        "minecraft:spawns_underwater": {},
+
+        "minecraft:brightness_filter": {
+          "min": 0,
+          "max": 7,
+          "adjust_for_weather": true
+        },
+
+        "minecraft:difficulty_filter": {
+          "min": "easy",
+          "max": "hard"
+        },
+
+        "minecraft:weight": {
+          "default": 95
+        },
+
+        "minecraft:density_limit": {
+          "underground": 5
+        },
+
+        "minecraft:herd": {
           "min_size": 2,
           "max_size": 4
         },
 
-        "minecraft:biome_filter": { 
-          "test": "has_biome_tag", "operator": "==", "value": "river" 
+        "minecraft:biome_filter": {
+          "test": "has_biome_tag", "operator": "==", "value": "dripstone_caves"
         }
       }
     ]

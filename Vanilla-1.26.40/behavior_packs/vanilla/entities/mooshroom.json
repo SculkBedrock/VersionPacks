@@ -1,984 +1,1118 @@
 {
-  "format_version": "1.26.0",
+  "format_version": "1.26.10",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:mooshroom",
-      "is_experimental": false,
-      "is_summonable": true,
+      "spawn_category": "creature",
       "is_spawnable": true,
-      "spawn_category": "creature"
+      "is_summonable": true
     },
-    "components": {
-      "minecraft:balloonable": {},
-      "minecraft:behavior.breed": {
-        "priority": 3
-      },
-      "minecraft:behavior.float": {
-        "priority": 0
-      },
-      "minecraft:behavior.follow_parent": {
-        "priority": 5,
-        "speed_multiplier": 1.1
-      },
-      "minecraft:behavior.look_at_player": {
-        "look_time": {
-          "min": 1,
-          "max": 2
-        },
-        "look_distance": 6,
-        "priority": 7
-      },
-      "minecraft:behavior.mount_pathing": {
-        "priority": 2,
-        "target_dist": 0,
-        "speed_multiplier": 1.5,
-        "track_target": true
-      },
-      "minecraft:behavior.panic": {
-        "damage_sources": [
-          "fire",
-          "fire_tick",
-          "magma"
-        ],
-        "priority": 1,
-        "speed_multiplier": 1.25
-      },
-      "minecraft:behavior.random_look_around": {
-        "priority": 9
-      },
-      "minecraft:behavior.random_stroll": {
-        "priority": 6,
-        "speed_multiplier": 0.8
-      },
-      "minecraft:behavior.tempt": {
-        "items": [
-          "wheat"
-        ],
-        "priority": 4,
-        "speed_multiplier": 1.25
-      },
-      "minecraft:breathable": {
-        "breathes_lava": false,
-        "suffocate_time": 0,
-        "total_supply": 15
-      },
-      "minecraft:can_climb": {},
-      "minecraft:collision_box": {
-        "height": 1.3,
-        "width": 0.9
-      },
-      "minecraft:damage_sensor": {
-        "triggers": [
-          {
-            "deals_damage": "no",
-            "on_damage": {
-              "event": "minecraft:become_brown",
-              "filters": {
-                "all_of": [
-                  {
-                    "subject": "other",
-                    "test": "is_family",
-                    "value": "lightning"
-                  },
-                  {
-                    "operator": "==",
-                    "test": "is_variant",
-                    "subject": "self",
-                    "value": 0
-                  }
-                ]
-              }
-            },
-            "on_damage_sound_event": "convert_mooshroom"
-          },
-          {
-            "deals_damage": "no",
-            "on_damage": {
-              "event": "minecraft:become_red",
-              "filters": {
-                "all_of": [
-                  {
-                    "subject": "other",
-                    "test": "is_family",
-                    "value": "lightning"
-                  },
-                  {
-                    "operator": "==",
-                    "test": "is_variant",
-                    "subject": "self",
-                    "value": 1
-                  }
-                ]
-              }
-            },
-            "on_damage_sound_event": "convert_mooshroom"
-          }
-        ]
-      },
-      "minecraft:despawn": {
-        "filters": [
-          {
-            "all_of": [
-              {
-                "test": "is_persistent",
-                "value": false
-              },
-              {
-                "operator": "<",
-                "test": "light_level",
-                "value": 8
-              },
-              {
-                "subject": "self",
-                "test": "inactivity_timer",
-                "value": 600
-              },
-              {
-                "test": "random_chance",
-                "value": 50
-              },
-              {
-                "operator": ">",
-                "test": "distance_to_nearest_player",
-                "value": 54
-              }
-            ]
-          }
-        ]
-      },
-      "minecraft:health": {
-        "max": 10,
-        "value": 10
-      },
-      "minecraft:hurt_on_condition": {
-        "damage_conditions": [
-          {
-            "cause": "lava",
-            "damage_per_tick": 4,
-            "filters": {
-              "operator": "==",
-              "test": "in_lava",
-              "subject": "self",
-              "value": true
-            }
-          }
-        ]
-      },
-      "minecraft:jump.static": {},
-      "minecraft:leashable": {
-        "can_be_cut": false,
-        "can_be_stolen": false,
-        "on_unleash_interact_only": true,
-        "presets": [
-          {
-            "hard_distance": 6,
-            "max_distance": 10,
-            "spring_type": "bouncy",
-            "soft_distance": 4
-          }
-        ]
-      },
-      "minecraft:mark_variant": {
-        "value": -1
-      },
-      "minecraft:movement": {
-        "value": 0.25
-      },
-      "minecraft:movement.basic": {},
-      "minecraft:nameable": {},
-      "minecraft:navigation.walk": {
-        "avoid_damage_blocks": true,
-        "avoid_water": true,
-        "can_path_over_water": true,
-        "using_door_annotation": true
-      },
-      "minecraft:physics": {},
-      "minecraft:pushable": {
-        "is_pushable": true,
-        "is_pushable_by_piston": true
-      },
-      "minecraft:rideable": {
-        "family_types": [
-          "zombie"
-        ],
-        "seat_count": 1,
-        "seats": {
-          "position": [
-            0,
-            1.105,
-            0
-          ]
-        }
-      },
-      "minecraft:type_family": {
-        "family": [
-          "mushroomcow",
-          "mob"
-        ]
-      }
-    },
+
     "component_groups": {
-      "minecraft:cow_adult": {
-        "minecraft:behavior.breed": {
-          "priority": 3
-        },
-        "minecraft:breedable": {
-          "breed_items": [
-            {
-              "item": "wheat"
-            }
-          ],
-          "breeds_with": {
-            "minecraft:mooshroom": {
-              "event": "minecraft:entity_born",
-              "target": "baby"
-            }
-          },
-          "require_tame": false
-        },
-        "minecraft:experience_reward": {
-          "on_bred": {
-            "expression": "Math.Random(1,7)",
-            "version": 0
-          },
-          "on_death": {
-            "expression": "query.last_hit_by_player ? Math.Random(1,3) : 0",
-            "version": 0
-          }
-        },
-        "minecraft:interact": {
-          "interactions": [
-            {
-              "add_items": {
-                "table": "loot_tables/gameplay/entities/mooshroom_milking.json"
-              },
-              "interact_text": "action.interact.moostew",
-              "on_interact": {
-                "event": "minecraft:flowerless",
-                "filters": {
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "bowl"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "has_component",
-                      "value": "minecraft:transformation"
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "play_sounds": "milk_suspiciously",
-              "swing": false,
-              "use_item": true
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_allium",
-                "filters": { // allium
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:2"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 7
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_bluet",
-                "filters": { // bluet
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:3"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 3
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_orchid",
-                "filters": { // orchid
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:1"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 6
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_cornflower",
-                "filters": { // cornflower
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:9"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 1
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_dandelion",
-                "filters": { // Dandelion
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "yellow_flower"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 5
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_lily",
-                "filters": { // lily of the valley
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:10"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 4
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_daisy",
-                "filters": { // daisy
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:8"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 8
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_poppy",
-                "filters": { // poppy
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:0"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 0
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_tulip",
-                "filters": { // tulips
-                  "all_of": [
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 2
-                    }
-                  ],
-                  "any_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:4"
-                    },
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:5"
-                    },
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:6"
-                    },
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "red_flower:7"
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.feed",
-              "on_interact": {
-                "event": "minecraft:ate_rose",
-                "filters": { // rose
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "wither_rose"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "is_mark_variant",
-                      "subject": "self",
-                      "value": 9
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "smoke",
-                "particle_y_offset": 0.25
-              },
-              "use_item": true,
-              "play_sounds": "eat",
-              "swing": false
-            },
-            {
-              "hurt_item": 1,
-              "interact_text": "action.interact.mooshear",
-              "on_interact": {
-                "event": "become_cow",
-                "filters": {
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "shears"
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "has_component",
-                      "value": "minecraft:transformation"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 0
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "spawn_items": {
-                "table": "loot_tables/entities/mooshroom_shear.json"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "largeexplode",
-                "particle_y_offset": 0.25
-              },
-              "use_item": false,
-              "play_sounds": "shear",
-              "swing": false
-            },
-            {
-              "hurt_item": 1,
-              "interact_text": "action.interact.mooshear",
-              "on_interact": {
-                "event": "become_cow",
-                "filters": {
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "shears"
-                    },
-                    {
-                      "operator": "!=",
-                      "test": "has_component",
-                      "value": "minecraft:transformation"
-                    },
-                    {
-                      "operator": "==",
-                      "test": "is_variant",
-                      "subject": "self",
-                      "value": 1
-                    }
-                  ]
-                },
-                "target": "self"
-              },
-              "spawn_items": {
-                "table": "loot_tables/entities/brown_mooshroom_shear.json"
-              },
-              "particle_on_start": {
-                "particle_offset_towards_interactor": true,
-                "particle_type": "largeexplode",
-                "particle_y_offset": 0.25
-              },
-              "use_item": false,
-              "play_sounds": "shear",
-              "swing": false
-            },
-            {
-              "interact_text": "action.interact.milk",
-              "on_interact": {
-                "filters": {
-                  "all_of": [
-                    {
-                      "domain": "hand",
-                      "subject": "other",
-                      "test": "has_equipment",
-                      "value": "bucket:0"
-                    },
-                    {
-                      "subject": "other",
-                      "test": "is_family",
-                      "value": "player"
-                    }
-                  ]
-                }
-              },
-              "play_sounds": "milk",
-              "swing": false,
-              "transform_to_item": "bucket:1",
-              "use_item": true
-            }
-          ]
-        },
-        "minecraft:loot": {
-          "table": "loot_tables/entities/mooshroom.json"
-        },
-        "minecraft:offspring": {
-          "deny_parents_variant": {
-            "chance": 0.00098,
-            "min_variant": 0,
-            "max_variant": 1
-          },
-          "offspring_pairs": {
-            "minecraft:mooshroom": "minecraft:mooshroom"
-          }
-        }
-      },
-      "minecraft:cow_baby": {
-        "minecraft:ageable": {
-          "duration": 1200,
-          "feed_items": "wheat",
-          "grow_up": {
-            "event": "minecraft:ageable_grow_up",
-            "target": "self"
-          }
-        },
-        "minecraft:behavior.follow_parent": {
-          "priority": 6,
-          "speed_multiplier": 1.1
-        },
-        "minecraft:is_baby": {},
-        "minecraft:scale": {
-          "value": 0.5
-        }
-      },
       "minecraft:mooshroom_become_cow": {
         "minecraft:transformation": {
           "into": "minecraft:cow"
         }
       },
-      "minecraft:mooshroom_brown_fed_allium": {
-        "minecraft:mark_variant": {
-          "value": 7
+      "minecraft:cow_baby": {
+        "minecraft:is_baby": {},
+        "minecraft:scale": {
+          "value": 0.5
+        },
+        "minecraft:ageable": {
+          "duration": 1200,
+          "feed_items": "wheat",
+          "pause_growth_items": [ "golden_dandelion" ],
+          "reset_growth_items": [ "golden_dandelion" ],
+          "grow_up": {
+            "event": "minecraft:ageable_grow_up",
+            "target": "self"
+          }
+        },
+        "minecraft:rideable": {
+          "seat_count": 1,
+          "family_types": ["baby_undead"],
+          "seats": {
+            "position": [0.0, 1.0, 0.0]
+          }
+        },
+        "minecraft:behavior.follow_parent": {
+          "priority": 6,
+          "speed_multiplier": 1.1
         }
       },
-      "minecraft:mooshroom_brown_fed_tulips": {
-        "minecraft:mark_variant": {
-          "value": 2
+
+      "minecraft:cow_adult": {
+        "minecraft:experience_reward": {
+          "on_bred": "Math.Random(1,7)",
+          "on_death": "query.last_hit_by_player ? Math.Random(1,3) : 0"
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/entities/mooshroom.json"
+        },
+        "minecraft:leashable_to": {},
+        "minecraft:rideable": {
+          "seat_count": 1,
+          "family_types": ["baby_undead"],
+          "seats": {
+            "position": [0.0, 1.15, 0.0]
+          }
+        },
+        "minecraft:behavior.breed": {
+          "priority": 3,
+          "speed_multiplier": 1.0
+        },
+        "minecraft:breedable": {
+          "require_tame": false,
+          "breed_items": ["wheat"],
+          "breeds_with": {
+            "minecraft:mooshroom": {}
+          }
+        },
+
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "bowl"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "has_component",
+                      "operator": "!=",
+                      "value": "minecraft:transformation"
+                    }
+                  ]
+                },
+                "event": "minecraft:flowerless",
+                "target": "self"
+              },
+              "add_items": {
+                "table": "loot_tables/gameplay/entities/mooshroom_milking.json"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "milk_suspiciously",
+              "interact_text": "action.interact.moostew"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // allium
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "allium"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 7
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_allium",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // bluet
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "azure_bluet"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 3
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_bluet",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // orchid
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "blue_orchid"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 6
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_orchid",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // cornflower
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "cornflower"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 1
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_cornflower",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // Dandelion
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "dandelion"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 5
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_dandelion",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // lily of the valley
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "lily_of_the_valley"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 4
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_lily",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // daisy
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "oxeye_daisy"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 8
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_daisy",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // poppy
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "poppy"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 0
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_poppy",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // tulips
+                  "any_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "red_tulip"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "orange_tulip"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "white_tulip"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "pink_tulip"
+                    }
+                  ],
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 2
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_tulip",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // rose
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "wither_rose"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 9
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_rose",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // torchflower
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "torchflower"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 10
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_torchflower",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // open eyeblossom
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "open_eyeblossom"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 11
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_open_eyeblossom",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  // closed eyeblossom
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "closed_eyeblossom"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    },
+                    {
+                      "test": "is_mark_variant",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": 12
+                    }
+                  ]
+                },
+                "event": "minecraft:ate_closed_eyeblossom",
+                "target": "self"
+              },
+              "use_item": true,
+              "swing": true,
+              "play_sounds": "eat",
+              "particle_on_start": {
+                "particle_type": "smoke",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "shears"
+                    },
+                    {
+                      "test": "has_component",
+                      "operator": "!=",
+                      "value": "minecraft:transformation"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 0
+                    }
+                  ]
+                },
+                "event": "become_cow",
+                "target": "self"
+              },
+              "use_item": false,
+              "swing": true,
+              "hurt_item": 1,
+              "play_sounds": "shear",
+              "spawn_items": {
+                "table": "loot_tables/entities/mooshroom_shear.json"
+              },
+              "particle_on_start": {
+                "particle_type": "largeexplode",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.mooshear",
+              "vibration": "shear"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "shears"
+                    },
+                    {
+                      "test": "has_component",
+                      "operator": "!=",
+                      "value": "minecraft:transformation"
+                    },
+                    {
+                      "test": "is_variant",
+                      "subject": "self",
+                      "operator": "==",
+                      "value": 1
+                    }
+                  ]
+                },
+                "event": "become_cow",
+                "target": "self"
+              },
+              "use_item": false,
+              "swing": true,
+              "hurt_item": 1,
+              "play_sounds": "shear",
+              "spawn_items": {
+                "table": "loot_tables/entities/brown_mooshroom_shear.json"
+              },
+              "particle_on_start": {
+                "particle_type": "largeexplode",
+                "particle_y_offset": 0.25,
+                "particle_offset_towards_interactor": true
+              },
+              "interact_text": "action.interact.mooshear",
+              "vibration": "shear"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "bucket:0"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "swing": true,
+              "transform_to_item": "bucket:1",
+              "play_sounds": "milk",
+              "interact_text": "action.interact.milk"
+            }
+          ]
         }
       },
-      "minecraft:mooshroom_brown": {
-        "minecraft:variant": {
-          "value": 1
-        }
-      },
-      "minecraft:mooshroom_brown_fed_azure_bluet": {
-        "minecraft:mark_variant": {
-          "value": 3
-        }
-      },
-      "minecraft:mooshroom_brown_fed_blue_orchid": {
-        "minecraft:mark_variant": {
-          "value": 6
-        }
-      },
+
       "minecraft:mooshroom_fed_nothing": {
         "minecraft:mark_variant": {
           "value": -1
         }
       },
-      "minecraft:mooshroom_brown_fed_cornflower": {
-        "minecraft:mark_variant": {
-          "value": 1
-        }
-      },
-      "minecraft:mooshroom_brown_fed_dandelion": {
-        "minecraft:mark_variant": {
-          "value": 5
-        }
-      },
-      "minecraft:mooshroom_brown_fed_lily_of_the_valley": {
-        "minecraft:mark_variant": {
-          "value": 4
-        }
-      },
+
       "minecraft:mooshroom_brown_fed_poppy": {
         "minecraft:mark_variant": {
           "value": 0
         }
       },
-      "minecraft:mooshroom_red": {
-        "minecraft:variant": {
-          "value": 0
+
+      "minecraft:mooshroom_brown_fed_cornflower": {
+        "minecraft:mark_variant": {
+          "value": 1
         }
       },
+
+      "minecraft:mooshroom_brown_fed_tulips": {
+        "minecraft:mark_variant": {
+          "value": 2
+        }
+      },
+
+      "minecraft:mooshroom_brown_fed_azure_bluet": {
+        "minecraft:mark_variant": {
+          "value": 3
+        }
+      },
+
+      "minecraft:mooshroom_brown_fed_lily_of_the_valley": {
+        "minecraft:mark_variant": {
+          "value": 4
+        }
+      },
+
+      "minecraft:mooshroom_brown_fed_dandelion": {
+        "minecraft:mark_variant": {
+          "value": 5
+        }
+      },
+
+      "minecraft:mooshroom_brown_fed_blue_orchid": {
+        "minecraft:mark_variant": {
+          "value": 6
+        }
+      },
+
+      "minecraft:mooshroom_brown_fed_allium": {
+        "minecraft:mark_variant": {
+          "value": 7
+        }
+      },
+
       "minecraft:mooshroom_brown_fed_oxeye_daisy": {
         "minecraft:mark_variant": {
           "value": 8
         }
       },
+
       "minecraft:mooshroom_brown_fed_wither_rose": {
         "minecraft:mark_variant": {
           "value": 9
         }
+      },
+
+      "minecraft:mooshroom_brown_fed_torchflower": {
+        "minecraft:mark_variant": {
+          "value": 10
+        }
+      },
+
+      "minecraft:mooshroom_brown_fed_open_eyeblossom": {
+        "minecraft:mark_variant": {
+          "value": 11
+        }
+      },
+
+      "minecraft:mooshroom_brown_fed_closed_eyeblossom": {
+        "minecraft:mark_variant": {
+          "value": 12
+        }
+      },
+
+      "minecraft:mooshroom_red": {
+        "minecraft:variant": {
+          "value": 0
+        }
+      },
+
+      "minecraft:mooshroom_brown": {
+        "minecraft:variant": {
+          "value": 1
+        }
       }
     },
+
+    "components": {
+      "minecraft:offspring": {
+        "offspring_pairs": {
+          "minecraft:mooshroom": "minecraft:mooshroom"
+        },
+        "deny_parents_variant": {
+          "chance": 0.00098, // Roughly 1/1024
+          "min_variant": 0,
+          "max_variant": 1
+        }
+      },
+      "minecraft:spawn_egg_interaction": {},
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:type_family": {
+        "family": ["mushroomcow", "mob"]
+      },
+      "minecraft:mark_variant": {
+        "value": -1
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:collision_box": {
+        "width": 0.9,
+        "height": 1.3
+      },
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0.25
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:leashable": {},
+      "minecraft:balloonable": {},
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 1.25
+      },
+      "minecraft:behavior.mount_pathing": {
+        "priority": 2,
+        "speed_multiplier": 1.5,
+        "target_dist": 0.0,
+        "track_target": true
+      },
+      "minecraft:behavior.breed": {
+        "priority": 3,
+        "speed_multiplier": 1.0
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 4,
+        "speed_multiplier": 1.25,
+        "items": ["wheat"]
+      },
+      "minecraft:behavior.follow_parent": {
+        "priority": 5,
+        "speed_multiplier": 1.1
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 0.8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 7,
+        "look_distance": 6.0,
+        "probability": 0.02
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 9
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable_by_entity": {
+      },
+      "minecraft:pushable_by_block": {
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "lightning"
+                  },
+                  {
+                    "test": "is_variant",
+                    "subject": "self",
+                    "operator": "==",
+                    "value": 0
+                  }
+                ]
+              },
+              "event": "minecraft:become_brown"
+            },
+            "deals_damage": "no",
+            "on_damage_sound_event": "convert_mooshroom"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "lightning"
+                  },
+                  {
+                    "test": "is_variant",
+                    "subject": "self",
+                    "operator": "==",
+                    "value": 1
+                  }
+                ]
+              },
+              "event": "minecraft:become_red"
+            },
+            "deals_damage": "no",
+            "on_damage_sound_event": "convert_mooshroom"
+          }
+        ]
+      }
+    },
+
     "events": {
       "become_cow": {
+        "remove": {},
         "add": {
-          "component_groups": [
-            "minecraft:mooshroom_become_cow"
-          ]
-        },
-        "remove": {}
+          "component_groups": ["minecraft:mooshroom_become_cow"]
+        }
       },
+      "minecraft:entity_spawned": {
+        "randomize": [
+          {
+            "weight": 95,
+            "remove": {},
+            "add": {
+              "component_groups": [
+                "minecraft:cow_adult",
+                "minecraft:mooshroom_red"
+              ]
+            }
+          },
+          {
+            "weight": 5,
+            "remove": {},
+            "add": {
+              "component_groups": [
+                "minecraft:cow_baby",
+                "minecraft:mooshroom_red"
+              ]
+            }
+          }
+        ]
+      },
+
+      "minecraft:entity_born": {
+        "remove": {},
+        "add": {
+          "component_groups": ["minecraft:cow_baby"]
+        }
+      },
+
       "minecraft:ageable_grow_up": {
-        "add": {
-          "component_groups": [
-            "minecraft:cow_adult"
-          ]
-        },
         "remove": {
-          "component_groups": [
-            "minecraft:cow_baby"
-          ]
-        }
-      },
-      "minecraft:ate_daisy": {
+          "component_groups": ["minecraft:cow_baby"]
+        },
         "add": {
-          "component_groups": [
-            "minecraft:mooshroom_brown_fed_oxeye_daisy"
-          ]
+          "component_groups": ["minecraft:cow_adult"]
         }
       },
+
+      "minecraft:flowerless": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_fed_nothing"]
+        }
+      },
+
       "minecraft:ate_allium": {
         "add": {
-          "component_groups": [
-            "minecraft:mooshroom_brown_fed_allium"
-          ]
+          "component_groups": ["minecraft:mooshroom_brown_fed_allium"]
         }
       },
-      "minecraft:ate_bluet": {
-        "add": {
-          "component_groups": [
-            "minecraft:mooshroom_brown_fed_azure_bluet"
-          ]
-        }
-      },
+
       "minecraft:ate_cornflower": {
         "add": {
-          "component_groups": [
-            "minecraft:mooshroom_brown_fed_cornflower"
-          ]
+          "component_groups": ["minecraft:mooshroom_brown_fed_cornflower"]
         }
       },
+
       "minecraft:ate_lily": {
         "add": {
           "component_groups": [
@@ -986,132 +1120,115 @@
           ]
         }
       },
-      "minecraft:ate_dandelion": {
-        "add": {
-          "component_groups": [
-            "minecraft:mooshroom_brown_fed_dandelion"
-          ]
-        }
-      },
-      "minecraft:ate_orchid": {
-        "add": {
-          "component_groups": [
-            "minecraft:mooshroom_brown_fed_blue_orchid"
-          ]
-        }
-      },
-      "minecraft:ate_poppy": {
-        "add": {
-          "component_groups": [
-            "minecraft:mooshroom_brown_fed_poppy"
-          ]
-        }
-      },
+
       "minecraft:ate_rose": {
         "add": {
-          "component_groups": [
-            "minecraft:mooshroom_brown_fed_wither_rose"
-          ]
+          "component_groups": ["minecraft:mooshroom_brown_fed_wither_rose"]
         }
       },
-      "minecraft:ate_tulip": {
+
+      "minecraft:ate_torchflower": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_brown_fed_torchflower"]
+        }
+      },
+
+      "minecraft:ate_open_eyeblossom": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_brown_fed_open_eyeblossom"]
+        }
+      },
+
+      "minecraft:ate_closed_eyeblossom": {
         "add": {
           "component_groups": [
-            "minecraft:mooshroom_brown_fed_tulips"
+            "minecraft:mooshroom_brown_fed_closed_eyeblossom"
           ]
         }
       },
-      "minecraft:entity_spawned": {
-        "randomize": [
-          {
-            "add": {
-              "component_groups": [
-                "minecraft:cow_adult",
-                "minecraft:mooshroom_red"
-              ]
-            },
-            "remove": {},
-            "weight": 95
-          },
-          {
-            "add": {
-              "component_groups": [
-                "minecraft:cow_baby",
-                "minecraft:mooshroom_red"
-              ]
-            },
-            "remove": {},
-            "weight": 5
-          }
-        ]
+
+      "minecraft:ate_orchid": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_brown_fed_blue_orchid"]
+        }
       },
+
+      "minecraft:ate_daisy": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_brown_fed_oxeye_daisy"]
+        }
+      },
+
+      "minecraft:ate_tulip": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_brown_fed_tulips"]
+        }
+      },
+
+      "minecraft:ate_bluet": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_brown_fed_azure_bluet"]
+        }
+      },
+
+      "minecraft:ate_poppy": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_brown_fed_poppy"]
+        }
+      },
+
+      "minecraft:ate_dandelion": {
+        "add": {
+          "component_groups": ["minecraft:mooshroom_brown_fed_dandelion"]
+        }
+      },
+
+      "minecraft:become_red": {
+        "remove": {
+          "component_groups": ["minecraft:mooshroom_brown"]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:mooshroom_red",
+            "minecraft:mooshroom_fed_nothing"
+          ]
+        }
+      },
+
       "minecraft:become_brown": {
+        "remove": {
+          "component_groups": ["minecraft:mooshroom_red"]
+        },
         "add": {
           "component_groups": [
             "minecraft:mooshroom_brown",
             "minecraft:mooshroom_fed_nothing"
           ]
-        },
-        "remove": {
-          "component_groups": [
-            "minecraft:mooshroom_red"
-          ]
         }
       },
+
       "minecraft:become_brown_adult": {
+        "remove": {
+          "component_groups": ["minecraft:mooshroom_red"]
+        },
         "add": {
           "component_groups": [
             "minecraft:mooshroom_brown",
             "minecraft:cow_adult",
             "minecraft:mooshroom_fed_nothing"
           ]
-        },
-        "remove": {
-          "component_groups": [
-            "minecraft:mooshroom_red"
-          ]
         }
       },
-      "minecraft:become_red": {
-        "add": {
-          "component_groups": [
-            "minecraft:mooshroom_red",
-            "minecraft:mooshroom_fed_nothing"
-          ]
-        },
-        "remove": {
-          "component_groups": [
-            "minecraft:mooshroom_brown"
-          ]
-        }
-      },
+
       "minecraft:become_red_adult": {
-        "add": {
-          "component_groups": [
-            "minecraft:mooshroom_red",
-            "minecraft:cow_adult"
-          ]
-        },
         "remove": {
           "component_groups": [
             "minecraft:mooshroom_brown",
             "minecraft:cow_baby"
           ]
-        }
-      },
-      "minecraft:entity_born": {
-        "add": {
-          "component_groups": [
-            "minecraft:cow_baby"
-          ]
         },
-        "remove": {}
-      },
-      "minecraft:flowerless": {
         "add": {
-          "component_groups": [
-            "minecraft:mooshroom_fed_nothing"
-          ]
+          "component_groups": ["minecraft:mooshroom_red", "minecraft:cow_adult"]
         }
       }
     }

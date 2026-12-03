@@ -60,9 +60,7 @@
         "priority": 4
       },
       "minecraft:behavior.nearest_attackable_target": {
-        "set_persistent": true,
         "must_see": true,
-        "must_see_forget_duration": 0,
         "entity_types": [
           {
             "filters": {
@@ -92,7 +90,6 @@
         "stop_distance": 6
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "suffocate_time": 0,
         "total_supply": 15
       },
@@ -101,6 +98,7 @@
         "height": 1.8,
         "width": 0.6
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:damage_sensor": {
         "triggers": {
           "deals_damage": "no",
@@ -115,48 +113,12 @@
         }
       },
       "minecraft:despawn": {
-        "filters": [
-          {
-            "all_of": [
-              {
-                "test": "is_persistent",
-                "value": false
-              },
-              {
-                "operator": ">=",
-                "test": "light_level",
-                "value": 8
-              },
-              {
-                "test": "is_daytime",
-                "value": true
-              },
-              {
-                "subject": "self",
-                "test": "inactivity_timer",
-                "value": 600
-              },
-              {
-                "test": "random_chance",
-                "value": 50
-              },
-              {
-                "operator": ">",
-                "test": "distance_to_nearest_player",
-                "value": 54
-              },
-              {
-                "test": "surface_mob",
-                "value": true
-              }
-            ]
-          }
-        ]
+        "despawn_from_distance": {}
       },
       "minecraft:experience_reward": {
         "on_death": {
           "expression": "query.last_hit_by_player ? 5 : 0",
-          "version": 0
+          "version": 12
         }
       },
       "minecraft:health": {
@@ -209,6 +171,7 @@
           "swing": true
         }
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/creeper.json"

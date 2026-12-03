@@ -6,7 +6,7 @@
       "is_experimental": false,
       "is_summonable": true,
       "is_spawnable": true,
-      "spawn_category": "misc"
+      "spawn_category": "creature"
     },
     "components": {
       "minecraft:behavior.look_at_player": {
@@ -35,7 +35,7 @@
       },
       "minecraft:nameable": {
         "allow_name_tag_renaming": false,
-        "always_show": true
+        "always_show": false
       },
       "minecraft:npc": {
         "npc_data": {

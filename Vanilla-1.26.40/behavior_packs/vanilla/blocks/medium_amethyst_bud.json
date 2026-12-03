@@ -92,7 +92,8 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/medium_amethyst_bud.json"
-      }
+      },
+      "sc:can_contain_liquid": true
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

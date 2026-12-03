@@ -36,7 +36,8 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/magenta_candle.json"
-      }
+      },
+      "sc:can_contain_liquid": true
     },
     "permutations": [
       {

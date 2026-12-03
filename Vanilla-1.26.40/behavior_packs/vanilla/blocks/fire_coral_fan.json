@@ -30,7 +30,8 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/fire_coral_fan.json"
-      }
+      },
+      "sc:can_contain_liquid": true
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

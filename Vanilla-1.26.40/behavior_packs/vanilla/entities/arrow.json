@@ -3,15 +3,20 @@
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:arrow",
-      "is_experimental": false,
       "is_summonable": true,
-      "is_spawnable": false,
-      "spawn_category": "misc"
+      "is_spawnable": false
     },
     "components": {
       "minecraft:collision_box": {
         "height": 0.25,
         "width": 0.25
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
       },
       "minecraft:dimension_bound": {},
       "minecraft:hurt_on_condition": {
@@ -35,9 +40,10 @@
         "power": 1.6,
         "hit_sound": "bow.hit",
         "on_hit": {
-          "arrow_effect": {},
+          "arrow_effect": {
+            "apply_effect_to_blocking_targets": false
+          },
           "impact_damage": {
-            "apply_knockback_to_blocking_targets": true,
             "damage": [
               1,
               4
@@ -65,38 +71,6 @@
       }
     },
     "component_groups": {
-      "minecraft:hard_arrow": {
-        "minecraft:projectile": {
-          "anchor": 1,
-          "gravity": 0.05,
-          "power": 1.6,
-          "hit_sound": "bow.hit",
-          "on_hit": {
-            "arrow_effect": {},
-            "impact_damage": {
-              "apply_knockback_to_blocking_targets": true,
-              "damage": [
-                1,
-                5
-              ],
-              "knockback": true,
-              "destroy_on_hit": true,
-              "semi_random_diff_damage": false
-            },
-            "stick_in_ground": {
-              "shake_time": 0.35
-            }
-          },
-          "offset": [
-            0,
-            -0.1,
-            0
-          ],
-          "should_bounce": true,
-          "uncertainty_base": 16,
-          "uncertainty_multiplier": 4
-        }
-      },
       "minecraft:player_arrow": {
         "minecraft:projectile": {
           "anchor": 1,
@@ -104,9 +78,10 @@
           "power": 5.0,
           "hit_sound": "bow.hit",
           "on_hit": {
-            "arrow_effect": {},
+            "arrow_effect": {
+              "apply_effect_to_blocking_targets": false
+            },
             "impact_damage": {
-              "apply_knockback_to_blocking_targets": true,
               "damage": 1,
               "knockback": true,
               "power_multiplier": 0.97,
@@ -129,6 +104,39 @@
           "uncertainty_multiplier": 0
         }
       },
+      "minecraft:hard_arrow": {
+        "minecraft:projectile": {
+          "anchor": 1,
+          "gravity": 0.05,
+          "power": 1.6,
+          "hit_sound": "bow.hit",
+          "on_hit": {
+            "arrow_effect": {
+              "apply_effect_to_blocking_targets": false
+            },
+            "impact_damage": {
+              "damage": [
+                1,
+                5
+              ],
+              "knockback": true,
+              "destroy_on_hit": true,
+              "semi_random_diff_damage": false
+            },
+            "stick_in_ground": {
+              "shake_time": 0.35
+            }
+          },
+          "offset": [
+            0,
+            -0.1,
+            0
+          ],
+          "should_bounce": true,
+          "uncertainty_base": 16,
+          "uncertainty_multiplier": 4
+        }
+      },
       "minecraft:pillager_arrow": {
         "minecraft:projectile": {
           "anchor": 1,
@@ -136,9 +144,10 @@
           "power": 1.6,
           "hit_sound": "bow.hit",
           "on_hit": {
-            "arrow_effect": {},
+            "arrow_effect": {
+              "apply_effect_to_blocking_targets": false
+            },
             "impact_damage": {
-              "apply_knockback_to_blocking_targets": true,
               "damage": [
                 3,
                 6

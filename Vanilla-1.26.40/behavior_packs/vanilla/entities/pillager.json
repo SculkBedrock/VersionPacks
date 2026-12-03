@@ -3,16 +3,37 @@
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:pillager",
-      "is_experimental": false,
       "is_summonable": true,
       "is_spawnable": true,
       "spawn_category": "monster"
     },
     "components": {
+      "minecraft:behavior.avoid_mob_type": {
+        "entity_types": [
+          {
+            "filters": {
+              "AND": [
+                {
+                  "test": "is_family",
+                  "subject": 1,
+                  "operator": 0,
+                  "value": "creaking"
+                }
+              ]
+            },
+            "max_dist": 8,
+            "sprint_speed_multiplier": 1.2
+          }
+        ],
+        "priority": 1
+      },
       "minecraft:behavior.charge_held_item": {
         "items": [
           "minecraft:arrow"
         ],
+        "priority": 3
+      },
+      "minecraft:behavior.equip_item": {
         "priority": 3
       },
       "minecraft:behavior.float": {
@@ -35,11 +56,10 @@
           "min": 1,
           "max": 2
         },
-        "priority": 8
+        "priority": 9
       },
       "minecraft:behavior.nearest_attackable_target": {
         "reselect_targets": true,
-        "set_persistent": true,
         "must_see": true,
         "within_radius": 16,
         "entity_types": [
@@ -92,68 +112,40 @@
         ],
         "priority": 2
       },
+      "minecraft:behavior.pickup_items": {
+        "goal_radius": 2,
+        "priority": 7,
+        "max_dist": 3,
+        "speed_multiplier": 1
+      },
       "minecraft:behavior.random_look_around": {
-        "priority": 8
+        "priority": 10
       },
       "minecraft:behavior.random_stroll": {
-        "priority": 7,
+        "priority": 8,
         "speed_multiplier": 1
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "suffocate_time": 0,
         "total_supply": 15
       },
+      "minecraft:can_join_raid": {},
       "minecraft:collision_box": {
         "height": 1.9,
         "width": 0.6
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:despawn": {
-        "filters": [
-          {
-            "all_of": [
-              {
-                "test": "is_persistent",
-                "value": false
-              },
-              {
-                "operator": ">=",
-                "test": "light_level",
-                "value": 8
-              },
-              {
-                "test": "is_daytime",
-                "value": true
-              },
-              {
-                "subject": "self",
-                "test": "inactivity_timer",
-                "value": 600
-              },
-              {
-                "test": "random_chance",
-                "value": 50
-              },
-              {
-                "operator": ">",
-                "test": "distance_to_nearest_player",
-                "value": 54
-              },
-              {
-                "test": "surface_mob",
-                "value": true
-              }
-            ]
-          }
-        ]
+        "despawn_from_distance": {}
       },
+      "minecraft:equip_item": {},
       "minecraft:equipment": {
         "table": "loot_tables/entities/pillager_gear.json"
       },
       "minecraft:experience_reward": {
         "on_death": {
           "expression": "query.last_hit_by_player ? (query.is_baby ? 12 : 5) + (Math.die_roll(query.equipment_count,1,3)) : 0",
-          "version": 0
+          "version": 12
         }
       },
       "minecraft:follow_range": {
@@ -177,6 +169,7 @@
           }
         ]
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/pillager.json"
@@ -194,6 +187,16 @@
       "minecraft:pushable": {
         "is_pushable": true,
         "is_pushable_by_piston": true
+      },
+      "minecraft:shareables": {
+        "items": [
+          {
+            "item": "minecraft:banner:15",
+            "priority": 0,
+            "surplus_amount": 1,
+            "want_amount": 1
+          }
+        ]
       },
       "minecraft:type_family": {
         "family": [
@@ -231,7 +234,7 @@
         "minecraft:attack": {
           "damage": 3
         },
-        "minecraft:behavior.melee_attack": {
+        "minecraft:behavior.melee_box_attack": {
           "track_target": true,
           "priority": 4
         },
@@ -278,27 +281,6 @@
         }
       },
       "minecraft:illager_squad_captain": {
-        "minecraft:damage_sensor": {
-          "triggers": {
-            "on_damage": {
-              "event": "minecraft:gain_bad_omen",
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "has_damage",
-                    "value": "fatal"
-                  },
-                  {
-                    "subject": "other",
-                    "test": "is_family",
-                    "value": "player"
-                  }
-                ]
-              },
-              "target": "other"
-            }
-          }
-        },
         "minecraft:equipment": {
           "slot_drop_chance": [
             {
@@ -309,6 +291,17 @@
           "table": "loot_tables/entities/pillager_captain_equipment.json"
         },
         "minecraft:is_illager_captain": {},
+        "minecraft:loot": {
+          "table": "loot_tables/entities/pillager_captain.json"
+        },
+        "minecraft:on_hurt": {
+          "event": "minecraft:ranged_mode",
+          "target": "self"
+        },
+        "minecraft:on_hurt_by_player": {
+          "event": "minecraft:ranged_mode",
+          "target": "self"
+        },
         "minecraft:variant": {
           "value": 1
         }
@@ -330,27 +323,6 @@
           "speed_multiplier": 0.55,
           "within_radius": 8
         },
-        "minecraft:damage_sensor": {
-          "triggers": {
-            "on_damage": {
-              "event": "minecraft:gain_bad_omen",
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "has_damage",
-                    "value": "fatal"
-                  },
-                  {
-                    "subject": "other",
-                    "test": "is_family",
-                    "value": "player"
-                  }
-                ]
-              },
-              "target": "other"
-            }
-          }
-        },
         "minecraft:equipment": {
           "slot_drop_chance": [
             {
@@ -361,6 +333,9 @@
           "table": "loot_tables/entities/pillager_captain_equipment.json"
         },
         "minecraft:is_illager_captain": {},
+        "minecraft:loot": {
+          "table": "loot_tables/entities/pillager_captain.json"
+        },
         "minecraft:on_hurt": {
           "event": "minecraft:ranged_mode",
           "target": "self"
@@ -391,7 +366,7 @@
         "minecraft:dweller": {
           "can_find_poi": false,
           "dwelling_type": "village",
-          "can_migrate": false,
+          "can_migrate": true,
           "dweller_role": "hostile",
           "first_founding_reward": 0,
           "update_interval_base": 60,
@@ -401,13 +376,15 @@
           "table": "loot_tables/entities/pillager_raid.json"
         }
       },
+      "minecraft:raid_persistence": {
+        "minecraft:persistent": {}
+      },
       "minecraft:ranged_attack": {
         "minecraft:behavior.ranged_attack": {
           "attack_interval_max": 1,
           "attack_interval_min": 1,
           "attack_radius": 8,
-          "priority": 4,
-          "set_persistent": true
+          "priority": 4
         },
         "minecraft:environment_sensor": {
           "triggers": {
@@ -446,6 +423,28 @@
           ]
         }
       },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "minecraft:ranged_attack"
+          ]
+        }
+      },
+      "minecraft:raid_expired": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "has_nametag",
+              "value": false
+            },
+            "remove": {
+              "component_groups": [
+                "minecraft:raid_persistence"
+              ]
+            }
+          }
+        ]
+      },
       "minecraft:melee_mode": {
         "add": {
           "component_groups": [
@@ -458,16 +457,10 @@
           ]
         }
       },
-      "minecraft:entity_spawned": {
-        "add": {
-          "component_groups": [
-            "minecraft:ranged_attack"
-          ]
-        }
-      },
       "minecraft:promote_to_illager_captain": {
         "add": {
           "component_groups": [
+            "minecraft:ranged_attack",
             "minecraft:illager_squad_captain"
           ]
         },
@@ -480,6 +473,7 @@
       "minecraft:spawn_as_illager_captain": {
         "add": {
           "component_groups": [
+            "minecraft:ranged_attack",
             "minecraft:illager_squad_captain"
           ]
         }
@@ -487,6 +481,7 @@
       "minecraft:promote_to_patrol_captain": {
         "add": {
           "component_groups": [
+            "minecraft:ranged_attack",
             "minecraft:patrol_captain"
           ]
         },
@@ -499,6 +494,7 @@
       "minecraft:spawn_as_patrol_follower": {
         "add": {
           "component_groups": [
+            "minecraft:ranged_attack",
             "minecraft:patrol_follower"
           ]
         }
@@ -507,16 +503,32 @@
         "add": {
           "component_groups": [
             "minecraft:ranged_attack",
-            "minecraft:raid_configuration"
+            "minecraft:raid_configuration",
+            "minecraft:raid_persistence"
           ]
         }
       },
       "minecraft:start_celebrating": { // Event must be called exactly this for village to fire it when a raid is lost
-        "add": {
-          "component_groups": [
-            "minecraft:celebrate"
-          ]
-        }
+        "sequence": [
+          {
+            "add": {
+              "component_groups": [
+                "minecraft:celebrate"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_nametag",
+              "value": false
+            },
+            "remove": {
+              "component_groups": [
+                "minecraft:raid_persistence"
+              ]
+            }
+          }
+        ]
       },
       "minecraft:stop_celebrating": {
         "remove": {

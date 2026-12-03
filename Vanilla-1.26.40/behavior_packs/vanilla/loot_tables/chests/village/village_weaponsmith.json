@@ -130,13 +130,9 @@
                 "min": 3,
                 "max": 7
               }
-            },
-            {
-              "function": "set_data",
-              "data": 0
             }
           ],
-          "name": "minecraft:sapling"
+          "name": "minecraft:oak_sapling"
         },
         {
           "type": "item",
@@ -149,11 +145,34 @@
         },
         {
           "type": "item",
+          "name": "minecraft:copper_horse_armor"
+        },
+        {
+          "type": "item",
           "name": "minecraft:horsearmorgold"
         },
         {
           "type": "item",
           "name": "minecraft:horsearmordiamond"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:copper_spear",
+          "weight": 7
+        },
+        {
+          "type": "item",
+          "name": "minecraft:iron_spear",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "loot_table",
+          "name": "loot_tables/chests/village/village_bundle.json"
         }
       ]
     }

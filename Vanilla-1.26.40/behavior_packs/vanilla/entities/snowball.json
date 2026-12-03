@@ -13,9 +13,22 @@
         "height": 0.25,
         "width": 0.25
       },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 100.0,
+          "use_motion_prediction_hints": true
+        }
+      },
       "minecraft:physics": {},
       "minecraft:projectile": {
+        "anchor": 1,
         "angle_offset": 0.0,
+        "offset": [
+          0,
+          -0.1,
+          0
+        ],
         "on_hit": {
           "impact_damage": {
             "apply_knockback_to_blocking_targets": true,

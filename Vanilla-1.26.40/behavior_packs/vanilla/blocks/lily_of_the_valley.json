@@ -25,6 +25,19 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/lily_of_the_valley.json"
+      },
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "permutations": [],

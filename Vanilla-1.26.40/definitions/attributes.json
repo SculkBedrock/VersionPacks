@@ -47,12 +47,20 @@
         "default_value": 0.10,
         "should_send": true
     },
-    "ur:flight": {
+    "sc:flight": {
         "min_value": 0.0,
         "max_value": 340282346638528859811704183484516925440.0,
         "default_min_value": 0.0,
         "default_max_value": 340282346638528859811704183484516925440.0,
         "default_value": 0.05,
+        "should_send": false
+    },
+    "sc:player.air": {
+        "min_value": 0.0,
+        "max_value": 300.0,
+        "default_min_value": 0.0,
+        "default_max_value": 300.0,
+        "default_value": 300.0,
         "should_send": false
     },
     "minecraft:underwater_movement": {

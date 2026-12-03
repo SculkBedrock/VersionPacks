@@ -3,10 +3,8 @@
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:snow_golem",
-      "is_experimental": false,
       "is_summonable": true,
-      "is_spawnable": false,
-      "spawn_category": "misc"
+      "is_spawnable": true
     },
     "components": {
       "minecraft:attack": {
@@ -14,28 +12,18 @@
       },
       "minecraft:balloonable": {},
       "minecraft:behavior.look_at_player": {
-        "look_time": {
-          "min": 1,
-          "max": 2
-        },
         "look_distance": 6,
         "priority": 3
       },
       "minecraft:behavior.nearest_attackable_target": {
-        "set_persistent": true,
-        "must_reach": true,
         "entity_types": [
           {
             "filters": {
-              "AND": [
-                {
-                  "test": "is_family",
-                  "subject": 1,
-                  "operator": 0,
-                  "value": "monster"
-                }
-              ]
-            }
+              "test": "is_family",
+              "subject": "other",
+              "value": "monster"
+            },
+            "max_dist": 6
           }
         ],
         "priority": 1
@@ -51,11 +39,9 @@
         "attack_interval": 1,
         "attack_radius": 10,
         "priority": 1,
-        "set_persistent": true,
         "speed_multiplier": 1.25
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "suffocate_time": 0,
         "total_supply": 15
       },
@@ -64,6 +50,7 @@
         "height": 1.8,
         "width": 0.4
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:damage_sensor": {
         "triggers": {
           "cause": "fall",
@@ -90,9 +77,19 @@
             "cause": "temperature",
             "damage_per_tick": 1,
             "filters": {
-              "operator": ">",
-              "test": "is_temperature_value",
-              "value": 1.0
+              "all_of": [
+                {
+                  "operator": ">",
+                  "test": "is_temperature_value",
+                  "value": 1.0
+                },
+                {
+                  "operator": "!=",
+                  "test": "has_component",
+                  "subject": "self",
+                  "value": "minecraft:effect.fire_resistance"
+                }
+              ]
             }
           },
           {
@@ -100,7 +97,7 @@
             "damage_per_tick": 1,
             "filters": {
               "operator": "==",
-              "test": "in_water_or_rain",
+              "test": "in_contact_with_water",
               "value": true
             }
           }
@@ -109,10 +106,12 @@
       "minecraft:interact": {
         "interactions": [
           {
-            "cooldown": 2.5,
             "play_sounds": "shear",
+            "cooldown": 2.5,
             "hurt_item": 1,
-            "interact_text": "action.interact.shear",
+            "spawn_items": {
+              "table": "loot_tables/entities/snow_golem_shear.json"
+            },
             "on_interact": {
               "event": "minecraft:on_sheared",
               "filters": {
@@ -137,25 +136,17 @@
               },
               "target": "self"
             },
-            "swing": false,
+            "interact_text": "action.interact.shear",
+            "swing": true,
+            "vibration": "shear",
             "use_item": false
           }
         ]
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
-      "minecraft:leashable": {
-        "can_be_cut": false,
-        "can_be_stolen": false,
-        "on_unleash_interact_only": true,
-        "presets": [
-          {
-            "hard_distance": 6.0,
-            "max_distance": 10.0,
-            "spring_type": "bouncy",
-            "soft_distance": 4.0
-          }
-        ]
-      },
+      "minecraft:leashable": {},
+      "minecraft:leashable_to": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/snowman.json"
       },
@@ -165,8 +156,7 @@
       "minecraft:movement.basic": {},
       "minecraft:nameable": {},
       "minecraft:navigation.walk": {
-        "avoid_water": true,
-        "using_door_annotation": true
+        "avoid_water": true
       },
       "minecraft:persistent": {},
       "minecraft:physics": {},

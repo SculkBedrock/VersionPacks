@@ -1,5 +1,5 @@
 {
-    "format_version": "1.12",
+    "format_version": "1.20.10",
     "minecraft:recipe_shaped": {
         "description": {
             "identifier": "minecraft:Bookshelf_woodplanks_recipeId"
@@ -14,15 +14,21 @@
         ],
         "key": {
             "A": {
-                "item": "minecraft:planks"
+                "tag": "minecraft:planks"
             },
             "B": {
                 "item": "book"
             }
         },
+		"unlock": [
+          {
+            "item": "minecraft:book"
+          }
+        ],
         "result": {
             "item": "bookshelf",
             "count": 1
-        }
+        },
+        "priority": -1
     }
 }

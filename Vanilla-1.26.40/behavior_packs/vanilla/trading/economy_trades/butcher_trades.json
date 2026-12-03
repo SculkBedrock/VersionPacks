@@ -32,7 +32,8 @@
                   ]
                 }
               ],
-              "max_uses": 6
+              "trader_exp": 2,
+              "max_uses": 16
             },
             {
               "wants": [
@@ -60,7 +61,8 @@
                   ]
                 }
               ],
-              "max_uses": 6
+              "trader_exp": 2,
+              "max_uses": 16
             },
             {
               "wants": [
@@ -88,7 +90,8 @@
                   ]
                 }
               ],
-              "max_uses": 6
+              "trader_exp": 2,
+              "max_uses": 16
             }
           ]
         },
@@ -117,8 +120,7 @@
                   ]
                 }
               ],
-              "trader_exp": 2,
-              "max_uses": 5
+              "max_uses": 12
             }
           ]
         }
@@ -156,8 +158,8 @@
                   ]
                 }
               ],
-              "trader_exp": 5,
-              "max_uses": 5
+              "trader_exp": 10,
+              "max_uses": 16
             }
           ]
         },
@@ -181,37 +183,8 @@
                   "choice": [
                     {
                       "quantity": {
-                        "min": 5,
-                        "max": 5
-                      },
-                      "item": "minecraft:cooked_rabbit",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "trader_exp": 10,
-              "max_uses": 5
-            },
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
+                        "min": 8,
+                        "max": 8
                       },
                       "item": "minecraft:cooked_chicken",
                       "functions": []
@@ -219,8 +192,8 @@
                   ]
                 }
               ],
-              "trader_exp": 10,
-              "max_uses": 5
+              "trader_exp": 5,
+              "max_uses": 16
             },
             {
               "wants": [
@@ -239,8 +212,8 @@
                   "choice": [
                     {
                       "quantity": {
-                        "min": 3,
-                        "max": 3
+                        "min": 5,
+                        "max": 5
                       },
                       "item": "minecraft:cooked_porkchop",
                       "functions": []
@@ -248,37 +221,8 @@
                   ]
                 }
               ],
-              "trader_exp": 10,
-              "max_uses": 5
-            },
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.05
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 4,
-                        "max": 4
-                      },
-                      "item": "minecraft:muttoncooked",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
-              "trader_exp": 10,
-              "max_uses": 5
+              "trader_exp": 5,
+              "max_uses": 16
             }
           ]
         }
@@ -316,8 +260,8 @@
                   ]
                 }
               ],
-              "trader_exp": 10,
-              "max_uses": 5
+              "trader_exp": 20,
+              "max_uses": 16
             },
             {
               "wants": [
@@ -325,8 +269,8 @@
                   "choice": [
                     {
                       "quantity": {
-                        "min": 8,
-                        "max": 8
+                        "min": 7,
+                        "max": 7
                       },
                       "item": "minecraft:muttonraw",
                       "functions": [],
@@ -345,47 +289,13 @@
                   ]
                 }
               ],
-              "trader_exp": 10,
-              "max_uses": 5
-            }
-          ]
-        },
-        {
-          "num_to_select": 1,
-          "trades": [
-            {
-              "wants": [
-                {
-                  "choice": [
-                    {
-                      "item": "minecraft:emerald",
-                      "functions": [],
-                      "price_multiplier": 0.5
-                    }
-                  ]
-                }
-              ],
-              "gives": [
-                {
-                  "choice": [
-                    {
-                      "quantity": {
-                        "min": 3,
-                        "max": 3
-                      },
-                      "item": "minecraft:cooked_beef",
-                      "functions": []
-                    }
-                  ]
-                }
-              ],
               "trader_exp": 20,
-              "max_uses": 5
+              "max_uses": 16
             }
           ]
         }
       ],
-      "total_exp_required": 60
+      "total_exp_required": 70
     },
     {
       "groups": [
@@ -398,8 +308,8 @@
                   "choice": [
                     {
                       "quantity": {
-                        "min": 18,
-                        "max": 18
+                        "min": 10,
+                        "max": 10
                       },
                       "item": "minecraft:dried_kelp_block",
                       "functions": [],
@@ -418,13 +328,13 @@
                   ]
                 }
               ],
-              "trader_exp": 15,
-              "max_uses": 5
+              "trader_exp": 30,
+              "max_uses": 12
             }
           ]
         }
       ],
-      "total_exp_required": 160
+      "total_exp_required": 150
     },
     {
       "groups": [
@@ -457,13 +367,13 @@
                   ]
                 }
               ],
-              "trader_exp": 0,
-              "max_uses": 5
+              "trader_exp": 30,
+              "max_uses": 12
             }
           ]
         }
       ],
-      "total_exp_required": 310
+      "total_exp_required": 250
     }
   ]
 }

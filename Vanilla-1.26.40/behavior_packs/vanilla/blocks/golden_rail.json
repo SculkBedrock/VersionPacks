@@ -96,6 +96,20 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/golden_rail.json"
+      },
+      "sc:can_contain_liquid": true,
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "permutations": [],

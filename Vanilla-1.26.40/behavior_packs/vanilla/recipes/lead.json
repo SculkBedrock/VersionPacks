@@ -1,25 +1,25 @@
 {
-  "format_version": "1.12",
+  "format_version": "1.21.90",
   "minecraft:recipe_shaped": {
     "description": {
     "identifier": "minecraft:lead"
     },
-
-    
     "tags": [ "crafting_table" ],
     "pattern": [
       "~~ ",
-      "~O ",
+      "~~ ",
       "  ~"
     ],
     "key": {
       "~": {
         "item": "minecraft:string"
-      },
-      "O": {
-        "item": "minecraft:slime_ball"
       }
     },
+    "unlock": [
+      {
+        "item": "minecraft:string"
+      }
+    ],
     "result": {
       "item": "minecraft:lead",
       "count": 2

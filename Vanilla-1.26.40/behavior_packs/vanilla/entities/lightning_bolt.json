@@ -9,6 +9,13 @@
       "spawn_category": "misc"
     },
     "components": {
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 10,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
+      },
       "minecraft:type_family": {
         "family": [
           "lightning"

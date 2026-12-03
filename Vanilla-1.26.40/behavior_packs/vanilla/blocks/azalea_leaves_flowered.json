@@ -92,7 +92,9 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/azalea_leaves_flowered.json"
-      }
+      },
+      "sc:can_contain_liquid": true,
+      "minecraft:light_dampening": 0
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

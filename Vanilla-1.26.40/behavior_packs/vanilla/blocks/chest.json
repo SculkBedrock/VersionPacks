@@ -95,7 +95,8 @@
         "slots": 27,
         "pairable": true,
         "check_obstruction": true
-      }
+      },
+      "sc:can_contain_liquid": true
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

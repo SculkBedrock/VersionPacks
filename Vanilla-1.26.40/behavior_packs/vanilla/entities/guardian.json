@@ -31,7 +31,6 @@
         "attack_interval": {
           "max": 1
         },
-        "set_persistent": true,
         "must_see": true,
         "entity_types": [
           {
@@ -50,6 +49,12 @@
                       "subject": 1,
                       "operator": 0,
                       "value": "squid"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": 1,
+                      "operator": 0,
+                      "value": "axolotl"
                     }
                   ]
                 }
@@ -62,62 +67,27 @@
       "minecraft:behavior.random_look_around": {
         "priority": 9
       },
-      "minecraft:behavior.random_stroll": {
+      "minecraft:behavior.random_swim": {
+        "avoid_surface": false,
+        "speed_multiplier": 1.0,
         "interval": 80,
-        "priority": 7,
-        "speed_multiplier": 1.0
+        "priority": 7
       },
       "minecraft:breathable": {
-        "breathes_lava": false,
         "breathes_water": true
       },
       "minecraft:collision_box": {
         "height": 0.85,
         "width": 0.85
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:despawn": {
-        "filters": [
-          {
-            "all_of": [
-              {
-                "test": "is_persistent",
-                "value": false
-              },
-              {
-                "operator": ">=",
-                "test": "light_level",
-                "value": 8
-              },
-              {
-                "test": "is_daytime",
-                "value": true
-              },
-              {
-                "subject": "self",
-                "test": "inactivity_timer",
-                "value": 600
-              },
-              {
-                "test": "random_chance",
-                "value": 50
-              },
-              {
-                "operator": ">",
-                "test": "distance_to_nearest_player",
-                "value": 54
-              },
-              {
-                "test": "surface_mob",
-                "value": true
-              }
-            ]
-          }
-        ]
+        "despawn_from_distance": {}
       },
       "minecraft:experience_reward": {
         "on_death": {
           "expression": "query.last_hit_by_player ? 10 : 0",
-          "version": 0
+          "version": 12
         }
       },
       "minecraft:follow_range": {
@@ -146,6 +116,7 @@
           }
         ]
       },
+      "minecraft:is_hidden_when_invisible": {},
       "minecraft:jump.static": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/guardian.json"
@@ -178,6 +149,7 @@
       },
       "minecraft:type_family": {
         "family": [
+          "aquatic",
           "guardian",
           "monster",
           "mob"
@@ -196,7 +168,6 @@
           "attack_interval": {
             "max": 1
           },
-          "set_persistent": true,
           "must_see": true,
           "entity_types": [
             {
@@ -215,6 +186,12 @@
                         "subject": 1,
                         "operator": 0,
                         "value": "squid"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": 1,
+                        "operator": 0,
+                        "value": "axolotl"
                       }
                     ]
                   }

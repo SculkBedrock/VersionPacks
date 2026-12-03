@@ -98,7 +98,8 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/snow_layer.json"
-      }
+      },
+      "sc:replaceable": true
     },
     "permutations": [
       {

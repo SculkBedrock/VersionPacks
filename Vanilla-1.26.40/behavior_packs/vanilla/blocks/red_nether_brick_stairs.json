@@ -94,7 +94,8 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/red_nether_brick_stairs.json"
-      }
+      },
+      "sc:can_contain_liquid": true
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

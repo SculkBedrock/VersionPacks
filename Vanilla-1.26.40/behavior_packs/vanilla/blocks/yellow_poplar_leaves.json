@@ -97,7 +97,9 @@
             "max_level": 5
           }
         }
-      }
+      },
+      "sc:can_contain_liquid": true,
+      "minecraft:light_dampening": 0
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

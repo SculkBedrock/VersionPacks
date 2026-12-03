@@ -1,5 +1,5 @@
 {
-    "format_version": "1.12",
+    "format_version": "1.20.10",
     "minecraft:recipe_shaped": {
         "description": {
             "identifier": "minecraft:piston"
@@ -14,7 +14,7 @@
         ],
         "key": {
             "A": {
-                "item": "minecraft:planks"
+                "tag": "minecraft:planks"
             },
             "B": {
                 "item": "cobblestone"
@@ -26,10 +26,16 @@
                 "item": "redstone"
             }
         },
+        "unlock": [
+          {
+            "item": "minecraft:redstone"
+          }
+        ],
         "result": {
             "item": "piston",
             "count": 1,
             "data": 1
-        }
+        },
+        "priority": -1
     }
 }

@@ -41,6 +41,29 @@
             "max_level": 5
           }
         }
+      },
+      "sc:liquid": {
+        "kind": "water",
+        "tick_rate": 5,
+        "decay_per_block": 1,
+        "source_neighbors": 2,
+        "can_waterlog": true,
+        "still_block": "minecraft:water",
+        "flowing_block": "minecraft:flowing_water"
+      },
+      "sc:replaceable": true,
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "permutations": [],
