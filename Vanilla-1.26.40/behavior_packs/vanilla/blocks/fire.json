@@ -55,6 +55,21 @@
           0,
           0
         ]
+      },
+      "sc:hazard": {
+        "trigger": "inside",
+        "aabb_inset": 0.001,
+        "damage": {
+          "amount": 1.0,
+          "cause": "fire",
+          "interval_ticks": 10
+        },
+        "ignite": {
+          "ticks": 160,
+          "burn_damage": 1.0,
+          "burn_interval_ticks": 20
+        },
+        "destroy_items": true
       }
     },
     "permutations": [],

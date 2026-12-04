@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "minecraft:water_bucket"
+    },
+    "components": {
+      "sc:use_place_block": {
+        "block": "minecraft:water",
+        "sound": "bucket.empty.water",
+        "cost": "replace",
+        "replace_with": "minecraft:bucket"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "minecraft:flint_and_steel"
+    },
+
+    "components": {
+      "sc:use_place_block": {
+        "block": "minecraft:fire",
+        "sound": "fire.ignite",
+        "cost": "durability",
+        "require_solid_below": true
+      },
+      "minecraft:durability": {
+        "max_durability": 65
+      }
+    }
+  }
+}

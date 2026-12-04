@@ -45,6 +45,38 @@
       "minecraft:loot": {
         "table": "loot_tables/blocks/reeds.json"
       },
+      "sc:plant": {
+        "medium": {
+          "mode": "forbidden"
+        },
+        "support_rules": [
+          {
+            "allow_self": true
+          },
+          {
+            "allow_blocks": [
+              "minecraft:grass_block",
+              "minecraft:dirt",
+              "minecraft:coarse_dirt",
+              "minecraft:podzol",
+              "minecraft:sand",
+              "minecraft:red_sand",
+              "minecraft:mud",
+              "minecraft:muddy_mangrove_roots",
+              "minecraft:moss_block",
+              "minecraft:pale_moss_block",
+              "minecraft:dirt_with_roots",
+              "minecraft:mycelium"
+            ],
+            "require_anchor_adjacent_liquid": {
+              "liquid_kind": "water",
+              "allow_blocks": [
+                "minecraft:frosted_ice"
+              ]
+            }
+          }
+        ]
+      },
       "minecraft:collision_box": {
         "enabled": false,
         "origin": [

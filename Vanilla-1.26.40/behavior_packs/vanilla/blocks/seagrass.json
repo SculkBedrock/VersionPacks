@@ -34,6 +34,32 @@
       },
       "sc:replaceable": true,
       "sc:can_contain_liquid": true,
+      "sc:plant": {
+        "medium": {
+          "mode": "required",
+          "liquid_kind": "water",
+          "water_mode": "source_or_falling",
+          "promote_falling_to_source": true,
+          "allow_layer1_blocks": [
+            "minecraft:frosted_ice"
+          ]
+        },
+        "support_rules": [
+          {
+            "require_solid": true,
+            "deny_blocks": [
+              "minecraft:magma",
+              "minecraft:soul_sand"
+            ]
+          }
+        ],
+        "double_part": {
+          "property": "sea_grass_type",
+          "lower": "double_bot",
+          "upper": "double_top",
+          "place_both": false
+        }
+      },
       "minecraft:collision_box": {
         "enabled": false,
         "origin": [

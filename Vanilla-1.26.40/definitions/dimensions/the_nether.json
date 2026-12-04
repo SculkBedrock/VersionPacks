@@ -1,0 +1,44 @@
+{
+  "format_version": "1.26.40",
+  "sc:dimension": {
+    "description": {
+      "identifier": "minecraft:the_nether",
+      "wire_dimension_id": 1,
+      "visual_kind": "nether"
+    },
+    "bounds": {
+      "min_y": 0,
+      "max_y": 127,
+      "logical_height": 128
+    },
+    "coordinate_scale": 8.0,
+    "storage": {
+      "mode": "single_db",
+      "leveldb_dimension_id": 1,
+      "folder_name": "TheNether"
+    },
+    "worldgen": {
+      "generator_kind": "noise",
+      "noise_settings": "minecraft:nether",
+      "fixed_biome": null
+    },
+    "capabilities": {
+      "ultrawarm": true,
+      "water_evaporates": true,
+      "lava_fast_flow": true,
+      "lava_flow_push_strength": 0.007,
+      "natural": false,
+      "bed_works": false,
+      "respawn_anchor_works": true,
+      "has_skylight": false,
+      "has_ceiling": true,
+      "piglin_safe": true,
+      "raids_enabled": false
+    },
+    "portal": {
+      "nether_portal_target": "minecraft:overworld",
+      "end_portal_target": null,
+      "spawn_platform": "none"
+    }
+  }
+}

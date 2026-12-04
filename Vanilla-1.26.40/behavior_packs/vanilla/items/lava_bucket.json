@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "minecraft:lava_bucket"
+    },
+    "components": {
+      "minecraft:fuel": {
+        "duration": 1000.0
+      },
+      "sc:use_place_block": {
+        "block": "minecraft:lava",
+        "sound": "bucket.empty.lava",
+        "cost": "replace",
+        "replace_with": "minecraft:bucket"
+      }
+    }
+  }
+}

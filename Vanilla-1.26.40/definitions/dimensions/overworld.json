@@ -1,0 +1,44 @@
+{
+  "format_version": "1.26.40",
+  "sc:dimension": {
+    "description": {
+      "identifier": "minecraft:overworld",
+      "wire_dimension_id": 0,
+      "visual_kind": "overworld"
+    },
+    "bounds": {
+      "min_y": -64,
+      "max_y": 319,
+      "logical_height": 384
+    },
+    "coordinate_scale": 1.0,
+    "storage": {
+      "mode": "single_db",
+      "leveldb_dimension_id": 0,
+      "folder_name": "OverWorld"
+    },
+    "worldgen": {
+      "generator_kind": "noise",
+      "noise_settings": "minecraft:overworld",
+      "fixed_biome": null
+    },
+    "capabilities": {
+      "ultrawarm": false,
+      "water_evaporates": false,
+      "lava_fast_flow": false,
+      "lava_flow_push_strength": 0.0023,
+      "natural": true,
+      "bed_works": true,
+      "respawn_anchor_works": false,
+      "has_skylight": true,
+      "has_ceiling": false,
+      "piglin_safe": false,
+      "raids_enabled": true
+    },
+    "portal": {
+      "nether_portal_target": "minecraft:the_nether",
+      "end_portal_target": "minecraft:the_end",
+      "spawn_platform": "none"
+    }
+  }
+}

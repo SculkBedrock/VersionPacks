@@ -22,6 +22,32 @@
             "max_level": 5
           }
         }
+      },
+      "sc:hazard": {
+        "trigger": "inside",
+        "aabb_inset": 0.001,
+        "freeze": {
+          "max_ticks": 140,
+          "accumulate_per_tick": 1,
+          "thaw_per_tick": 2,
+          "damage": 1.0,
+          "damage_interval_ticks": 40
+        },
+        "extinguish_fire": true,
+        "extinguish_destroys_block": true
+      },
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
       }
     },
     "permutations": [],

@@ -83,6 +83,16 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/magma.json"
+      },
+      "sc:hazard": {
+        "trigger": "stand_on",
+        "aabb_inset": 0.001,
+        "damage": {
+          "amount": 1.0,
+          "cause": "magma",
+          "interval_ticks": 10,
+          "bypass_if_sneaking": true
+        }
       }
     },
     "permutations": [],

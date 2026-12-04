@@ -64,6 +64,11 @@
           0,
           0
         ]
+      },
+      "sc:hazard": {
+        "trigger": "inside",
+        "aabb_inset": 0.001,
+        "extinguish_fire": true
       }
     },
     "permutations": [],

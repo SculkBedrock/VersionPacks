@@ -18,6 +18,11 @@
         "size": [0, 0, 0]
       },
       "sc:unbreakable": {},
+      "sc:fluid_reaction": {
+        "action": "destroy",
+        "fluids": ["water", "lava"],
+        "drop_loot": false
+      },
       "sc:portal": {
         "kind": "nether",
         "destination": {

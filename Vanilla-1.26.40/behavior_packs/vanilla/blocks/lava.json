@@ -77,6 +77,21 @@
           0,
           0
         ]
+      },
+      "sc:hazard": {
+        "trigger": "inside",
+        "aabb_inset": 0.001,
+        "damage": {
+          "amount": 4.0,
+          "cause": "lava",
+          "interval_ticks": 10
+        },
+        "ignite": {
+          "ticks": 300,
+          "burn_damage": 1.0,
+          "burn_interval_ticks": 20
+        },
+        "destroy_items": true
       }
     },
     "permutations": [],

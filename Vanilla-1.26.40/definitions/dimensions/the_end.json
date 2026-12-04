@@ -1,0 +1,44 @@
+{
+  "format_version": "1.26.40",
+  "sc:dimension": {
+    "description": {
+      "identifier": "minecraft:the_end",
+      "wire_dimension_id": 2,
+      "visual_kind": "the_end"
+    },
+    "bounds": {
+      "min_y": 0,
+      "max_y": 255,
+      "logical_height": 256
+    },
+    "coordinate_scale": 1.0,
+    "storage": {
+      "mode": "single_db",
+      "leveldb_dimension_id": 2,
+      "folder_name": "TheEnd"
+    },
+    "worldgen": {
+      "generator_kind": "noise",
+      "noise_settings": "minecraft:end",
+      "fixed_biome": null
+    },
+    "capabilities": {
+      "ultrawarm": false,
+      "water_evaporates": false,
+      "lava_fast_flow": false,
+      "lava_flow_push_strength": 0.0023,
+      "natural": false,
+      "bed_works": false,
+      "respawn_anchor_works": false,
+      "has_skylight": false,
+      "has_ceiling": false,
+      "piglin_safe": false,
+      "raids_enabled": true
+    },
+    "portal": {
+      "nether_portal_target": null,
+      "end_portal_target": "minecraft:overworld",
+      "spawn_platform": "obsidian_platform"
+    }
+  }
+}

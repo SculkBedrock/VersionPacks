@@ -55,8 +55,35 @@
       "minecraft:loot": {
         "table": "loot_tables/blocks/kelp.json"
       },
-      "sc:replaceable": true,
       "sc:can_contain_liquid": true,
+      "sc:plant": {
+        "medium": {
+          "mode": "required",
+          "liquid_kind": "water",
+          "water_mode": "source_or_falling",
+          "promote_falling_to_source": true,
+          "allow_layer1_blocks": [
+            "minecraft:frosted_ice"
+          ]
+        },
+        "support_rules": [
+          {
+            "allow_self": true,
+            "require_solid": true,
+            "deny_blocks": [
+              "minecraft:magma",
+              "minecraft:ice",
+              "minecraft:soul_sand"
+            ]
+          }
+        ],
+        "column_state": {
+          "property": "kelp_age",
+          "tip_on_place": "random_below_max",
+          "stem_on_stack": "max",
+          "tip_on_break_neighbor": "random_below_max"
+        }
+      },
       "minecraft:collision_box": {
         "enabled": false,
         "origin": [

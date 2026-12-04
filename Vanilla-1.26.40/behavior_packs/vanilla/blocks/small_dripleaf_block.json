@@ -36,6 +36,63 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/small_dripleaf_block.json"
+      },
+      "sc:can_contain_liquid": true,
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
+      },
+      "sc:plant": {
+        "medium": {
+          "mode": "optional",
+          "liquid_kind": "water",
+          "water_mode": "source"
+        },
+        "support_rules": [
+          {
+            "when_in_liquid": false,
+            "allow_blocks": [
+              "minecraft:clay",
+              "minecraft:moss_block",
+              "minecraft:pale_moss_block"
+            ]
+          },
+          {
+            "when_in_liquid": true,
+            "allow_blocks": [
+              "minecraft:clay",
+              "minecraft:moss_block",
+              "minecraft:pale_moss_block",
+              "minecraft:dirt",
+              "minecraft:coarse_dirt",
+              "minecraft:grass_block",
+              "minecraft:podzol",
+              "minecraft:mycelium",
+              "minecraft:dirt_with_roots",
+              "minecraft:farmland",
+              "minecraft:mud",
+              "minecraft:muddy_mangrove_roots"
+            ]
+          }
+        ],
+        "double_part": {
+          "property": "upper_block_bit",
+          "lower": false,
+          "upper": true,
+          "place_both": true,
+          "copy_properties": [
+            "minecraft:cardinal_direction"
+          ]
+        }
       }
     },
     "permutations": [],
