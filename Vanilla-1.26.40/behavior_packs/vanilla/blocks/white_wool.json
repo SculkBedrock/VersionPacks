@@ -25,6 +25,10 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/white_wool.json"
+      },
+      "sc:flammable": {
+        "ignite_odds": 30,
+        "burn_odds": 60
       }
     },
     "permutations": [],

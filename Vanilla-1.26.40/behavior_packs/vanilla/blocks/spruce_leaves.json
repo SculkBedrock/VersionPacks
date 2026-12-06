@@ -102,7 +102,11 @@
         "table": "loot_tables/blocks/spruce_leaves.json"
       },
       "sc:can_contain_liquid": true,
-      "minecraft:light_dampening": 0
+      "minecraft:light_dampening": 0,
+      "sc:flammable": {
+        "ignite_odds": 30,
+        "burn_odds": 60
+      }
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

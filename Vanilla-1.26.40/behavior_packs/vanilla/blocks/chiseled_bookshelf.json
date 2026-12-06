@@ -153,6 +153,10 @@
             "max_level": 5
           }
         }
+      },
+      "sc:flammable": {
+        "ignite_odds": 5,
+        "burn_odds": 20
       }
     },
     "permutations": [],

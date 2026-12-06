@@ -99,7 +99,24 @@
       "minecraft:loot": {
         "table": "loot_tables/blocks/snow_layer.json"
       },
-      "sc:replaceable": true
+      "sc:replaceable": true,
+      "sc:stackable": {
+        "property": "height",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "allowed_faces": [
+          "up"
+        ],
+        "on_max_overflow_block": "minecraft:snow"
+      }
     },
     "permutations": [
       {

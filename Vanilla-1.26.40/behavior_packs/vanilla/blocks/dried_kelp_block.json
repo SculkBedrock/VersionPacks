@@ -25,6 +25,10 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/dried_kelp_block.json"
+      },
+      "sc:flammable": {
+        "ignite_odds": 60,
+        "burn_odds": 100
       }
     },
     "permutations": [],

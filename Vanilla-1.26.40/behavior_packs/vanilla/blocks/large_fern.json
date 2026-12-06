@@ -44,6 +44,10 @@
           0,
           0
         ]
+      },
+      "sc:flammable": {
+        "ignite_odds": 60,
+        "burn_odds": 100
       }
     },
     "permutations": [],

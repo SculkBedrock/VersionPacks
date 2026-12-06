@@ -96,6 +96,10 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/barrel.json"
+      },
+      "sc:flammable": {
+        "ignite_odds": 5,
+        "burn_odds": 20
       }
     },
     "permutations": [],

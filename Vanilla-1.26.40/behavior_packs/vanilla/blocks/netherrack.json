@@ -83,6 +83,9 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/netherrack.json"
+      },
+      "sc:fire_base": {
+        "eternal": true
       }
     },
     "permutations": [],

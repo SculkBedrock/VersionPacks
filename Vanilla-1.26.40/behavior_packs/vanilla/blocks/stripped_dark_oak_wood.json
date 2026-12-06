@@ -89,6 +89,10 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/stripped_dark_oak_wood.json"
+      },
+      "sc:flammable": {
+        "ignite_odds": 5,
+        "burn_odds": 10
       }
     },
     "permutations": [],

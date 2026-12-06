@@ -83,6 +83,10 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/soul_sand.json"
+      },
+      "sc:fire_base": {
+        "eternal": true,
+        "fire": "minecraft:soul_fire"
       }
     },
     "permutations": [],

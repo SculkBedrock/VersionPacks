@@ -37,7 +37,19 @@
       "minecraft:loot": {
         "table": "loot_tables/blocks/brown_candle.json"
       },
-      "sc:can_contain_liquid": true
+      "sc:can_contain_liquid": true,
+      "sc:stackable": {
+        "property": "candles",
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "require_states": {
+          "lit": false
+        }
+      }
     },
     "permutations": [
       {

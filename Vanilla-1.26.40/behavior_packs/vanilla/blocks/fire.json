@@ -70,6 +70,40 @@
           "burn_interval_ticks": 20
         },
         "destroy_items": true
+      },
+      "sc:fire": {
+        "tick_delay": {
+          "base": 30,
+          "jitter": 10
+        },
+        "neighbor_delay": 2,
+        "age_max": 15,
+        "age_step_max": 2,
+        "spreads": true,
+        "sustain_on_flammable_neighbor": true,
+        "catch_bound": {
+          "horizontal": 300,
+          "vertical": 250
+        },
+        "spread_volume": {
+          "radius": 1,
+          "y_min": -1,
+          "y_max": 4,
+          "vertical_penalty": 100
+        },
+        "chance": {
+          "base_bonus": 40,
+          "age_offset": 30
+        },
+        "rain_extinguish": true
+      },
+      "sc:fluid_reaction": {
+        "action": "destroy",
+        "fluids": [
+          "water",
+          "lava"
+        ],
+        "drop_loot": false
       }
     },
     "permutations": [],

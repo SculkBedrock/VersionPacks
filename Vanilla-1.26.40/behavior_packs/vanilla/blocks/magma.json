@@ -93,6 +93,9 @@
           "interval_ticks": 10,
           "bypass_if_sneaking": true
         }
+      },
+      "sc:fire_base": {
+        "eternal": true
       }
     },
     "permutations": [],

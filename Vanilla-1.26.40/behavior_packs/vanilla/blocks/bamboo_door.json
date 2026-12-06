@@ -103,7 +103,11 @@
       "minecraft:loot": {
         "table": "loot_tables/blocks/bamboo_door.json"
       },
-      "sc:can_contain_liquid": true
+      "sc:can_contain_liquid": true,
+      "sc:flammable": {
+        "ignite_odds": 5,
+        "burn_odds": 20
+      }
     },
     "permutations": [],
     "sc:protocol_runtime_ids": [

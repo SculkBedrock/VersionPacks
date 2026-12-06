@@ -37,6 +37,16 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/turtle_egg.json"
+      },
+      "sc:stackable": {
+        "property": "turtle_egg_count",
+        "values": [
+          "one_egg",
+          "two_egg",
+          "three_egg",
+          "four_egg"
+        ],
+        "break_behavior": "decrement_one"
       }
     },
     "permutations": [],

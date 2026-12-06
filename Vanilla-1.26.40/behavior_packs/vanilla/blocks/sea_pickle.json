@@ -34,6 +34,15 @@
             "max_level": 5
           }
         }
+      },
+      "sc:stackable": {
+        "property": "cluster_count",
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ]
       }
     },
     "permutations": [

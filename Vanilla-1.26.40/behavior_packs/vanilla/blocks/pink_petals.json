@@ -42,6 +42,28 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/pink_petals.json"
+      },
+      "minecraft:collision_box": {
+        "enabled": false,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
+      },
+      "sc:stackable": {
+        "property": "growth",
+        "values": [
+          0,
+          2,
+          4,
+          6
+        ]
       }
     },
     "permutations": [],

@@ -83,6 +83,10 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/jungle_planks.json"
+      },
+      "sc:flammable": {
+        "ignite_odds": 5,
+        "burn_odds": 20
       }
     },
     "permutations": [],

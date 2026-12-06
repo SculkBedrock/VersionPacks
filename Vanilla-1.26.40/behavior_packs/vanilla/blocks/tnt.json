@@ -30,6 +30,10 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/blocks/tnt.json"
+      },
+      "sc:flammable": {
+        "ignite_odds": 15,
+        "burn_odds": 100
       }
     },
     "permutations": [],

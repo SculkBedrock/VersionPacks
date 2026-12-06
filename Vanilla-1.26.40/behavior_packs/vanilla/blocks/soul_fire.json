@@ -70,6 +70,18 @@
           "burn_interval_ticks": 20
         },
         "destroy_items": true
+      },
+      "sc:fire": {
+        "spreads": false,
+        "sustain_on_flammable_neighbor": false
+      },
+      "sc:fluid_reaction": {
+        "action": "destroy",
+        "fluids": [
+          "water",
+          "lava"
+        ],
+        "drop_loot": false
       }
     },
     "permutations": [],
